@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUANTUM BLAST — Arena Persiapan UAS Fisika Modern</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Luckiest+Guy&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Luckiest Guy"', 'Fredoka', 'cursive'],
+            cartoon: ['Fredoka', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            crimsonSky: '#c8231a',
+            darkCrimson: '#7a110c',
+            charcoalBody: '#18181a',
+            charcoalCard: '#222226',
+            iceBlue: '#48b8f0',
+            islandGreen: '#7ac943',
+            goldStar: '#ffcc00',
+            comicBlack: '#121214',
+            creamPaper: '#fffdf7'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* =====================================================================
+       CARTOON ARCADE STUDIO AESTHETIC (INDIE ARCADE INSPIRED)
+       ===================================================================== */
+    body {
+      background-color: #18181a;
+      color: #f4f4f6;
+      overflow-x: hidden;
+      /* Tiled SVG doodle background pattern (atoms, waves, lasers, bolts) */
+      background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2325252b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='42' cy='42' rx='22' ry='8' transform='rotate(30 42 42)'/%3E%3Cellipse cx='42' cy='42' rx='22' ry='8' transform='rotate(-30 42 42)'/%3E%3Ccircle cx='42' cy='42' r='3' fill='%2325252b'/%3E%3Cpath d='M110 35 Q120 15 130 35 T150 35'/%3E%3Cpolygon points='135,105 123,125 134,125 128,145 147,120 136,120'/%3E%3Crect x='24' y='112' width='36' height='26' rx='4'/%3E%3Cpath d='M28 125 Q35 114 42 125 T56 125'/%3E%3Ccircle cx='92' cy='88' r='11'/%3E%3Cpath d='M86 86 h3 M95 86 h3 M88 92 q4 4 8 0'/%3E%3Cpath d='M152 155 l14 -14 M156 141 h10 v10'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* Dramatic Red Sunburst Sky Hero */
+    .hero-sky {
+      background:
+        repeating-conic-gradient(
+          from 0deg at 50% 65%,
+          rgba(255, 255, 255, 0.04) 0deg 10deg,
+          rgba(0, 0, 0, 0.05) 10deg 20deg
+        ),
+        radial-gradient(circle at 50% 62%, #ef4136 0%, #c8231a 48%, #7d110b 100%);
+    }
+
+    /* Chunky Comic Outlines & Hard Arcade Drop Shadows */
+    .comic-box {
+      border: 3px solid #121214;
+      box-shadow: 0 6px 0 #121214;
+    }
+
+    .comic-box-sm {
+      border: 2.5px solid #121214;
+      box-shadow: 0 4px 0 #121214;
+    }
+
+    .comic-btn {
+      border: 3px solid #121214;
+      box-shadow: 0 5px 0 #121214;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .comic-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #121214;
+      filter: brightness(1.06);
+    }
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #121214;
+    }
+
+    /* 3D Extruded Cartoon Title Text */
+    .logo-3d {
+      font-family: 'Luckiest Guy', 'Fredoka', cursive;
+      letter-spacing: 0.04em;
+      color: #5cd1ff;
+      -webkit-text-stroke: 3px #121214;
+      text-shadow:
+        0 3px 0 #1b75bc,
+        0 6px 0 #121214,
+        0 10px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .logo-sub-3d {
+      font-family: 'Luckiest Guy', 'Fredoka', cursive;
+      letter-spacing: 0.05em;
+      color: #ffcc00;
+      -webkit-text-stroke: 2px #121214;
+      text-shadow: 0 3px 0 #121214;
+    }
+
+    .section-heading-comic {
+      font-family: 'Luckiest Guy', 'Fredoka', cursive;
+      letter-spacing: 0.03em;
+      text-shadow: 0 3px 0 #121214;
+    }
+
+    /* Floating & Bobbing Mascot Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    @keyframes floatParachute {
+      0%, 100% { transform: translateY(0px) rotate(3deg); }
+      50% { transform: translateY(-10px) rotate(-4deg); }
+    }
+    @keyframes puffSmoke {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.04) translateY(-4px); }
+    }
+    .anim-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .anim-para { animation: floatParachute 4s ease-in-out infinite; }
+    .anim-smoke { animation: puffSmoke 4.5s ease-in-out infinite; }
+
+    /* Custom Range Sliders */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 10px;
+      background: #121214;
+      border-radius: 999px;
+      border: 2px solid #3f3f46;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #ffcc00;
+      border: 3px solid #121214;
+      cursor: pointer;
+      margin-top: -8px;
+      box-shadow: 0 2px 0 #121214;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #121214; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 999px; border: 2px solid #121214; }
+
+    /* KaTeX Display & Inline Styling Adjustments */
+    .katex { font-size: 1.05em; }
+    .katex-display {
+      margin: 0.55em 0;
+      padding: 0.45em 0.65em;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 0.65rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-goldStar selection:text-comicBlack">
+
+  <!-- =======================================================================
+       TOP ARCADE STUDIO NAVIGATION BAR
+       ======================================================================= -->
+  <header class="sticky top-0 z-50 bg-[#141416]/95 backdrop-blur-md border-b-4 border-comicBlack shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Studio Mini Emblem -->
+      <button onclick="navigateView('home')" class="flex items-center gap-2.5 group text-left">
+        <div class="w-10 h-10 rounded-xl bg-iceBlue comic-box-sm flex items-center justify-center font-display text-xl text-comicBlack group-hover:scale-105 transition">
+          QB
+        </div>
+        <div>
+          <div class="font-display text-base sm:text-lg text-white tracking-wide leading-none">
+            QUANTUM <span class="text-iceBlue">BLAST</span>
+          </div>
+          <div class="text-[10px] font-mono text-amber-400 font-bold tracking-wider uppercase">
+            UAS FISIKA MODERN
+          </div>
+        </div>
+      </button>
+
+      <!-- Main Navigation Pills -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1">
+        <button onclick="navigateView('home')" id="nav-home"
+          class="nav-pill comic-btn px-3 py-1.5 rounded-xl bg-goldStar text-comicBlack font-cartoon font-bold text-xs sm:text-sm whitespace-nowrap">
+          🏠 Markas
+        </button>
+        <button onclick="navigateView('pilgan')" id="nav-pilgan"
+          class="nav-pill comic-btn px-3 py-1.5 rounded-xl bg-charcoalCard text-white font-cartoon font-bold text-xs sm:text-sm whitespace-nowrap">
+          🎯 A. Pilgan (No Schrödinger)
+        </button>
+        <button onclick="navigateView('esai')" id="nav-esai"
+          class="nav-pill comic-btn px-3 py-1.5 rounded-xl bg-charcoalCard text-white font-cartoon font-bold text-xs sm:text-sm whitespace-nowrap">
+          📝 B. Esai Schrödinger
+        </button>
+        <button onclick="navigateView('lab')" id="nav-lab"
+          class="nav-pill comic-btn px-3 py-1.5 rounded-xl bg-charcoalCard text-white font-cartoon font-bold text-xs sm:text-sm whitespace-nowrap">
+          🔬 Lab Case 1, 2 &amp; 3
+        </button>
+        <button onclick="navigateView('codex')" id="nav-codex"
+          class="nav-pill comic-btn px-3 py-1.5 rounded-xl bg-charcoalCard text-white font-cartoon font-bold text-xs sm:text-sm whitespace-nowrap">
+          📘 Codex Rumus
+        </button>
+      </nav>
+
+      <!-- Player XP & Sound HUD -->
+      <div class="flex items-center gap-2">
+        <div class="bg-[#242429] comic-box-sm rounded-xl px-3 py-1 flex items-center gap-2.5">
+          <div>
+            <div class="text-[10px] font-mono text-iceBlue font-bold leading-none" id="hud-rank">KADET FOTON</div>
+            <div class="font-display text-sm text-goldStar leading-tight" id="hud-xp">0 XP</div>
+          </div>
+          <div class="border-l-2 border-comicBlack pl-2 text-center">
+            <div class="text-[9px] font-mono text-zinc-400">ESAI</div>
+            <div class="font-mono text-xs font-bold text-islandGreen" id="hud-essay-done">0/8</div>
+          </div>
+        </div>
+
+        <button onclick="toggleSound()" id="btn-sound" title="Suara Efek Arcade"
+          class="comic-btn p-2 rounded-xl bg-[#2a2a30] text-goldStar">
+          <span id="sound-icon" class="text-sm font-bold">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       VIEW 1: HOME / STUDIO LANDING SHOWCASE
+       ======================================================================= -->
+  <div id="view-home" class="flex-1 flex flex-col">
+    <!-- HERO SECTION: CRIMSON SKY, MUSHROOM CLOUD, PARACHUTE ELECTRON & 3D LOGO -->
+    <section class="hero-sky relative pt-8 pb-24 sm:pt-12 sm:pb-28 px-4 overflow-hidden border-b-4 border-comicBlack">
+      <!-- Dark Cartoon Clouds in Sky -->
+      <svg class="hidden md:block absolute top-10 left-8 w-44 h-24 opacity-45 pointer-events-none" viewBox="0 0 200 100">
+        <path d="M35 80 H165 A25 25 0 0 0 160 32 A35 35 0 0 0 95 22 A30 30 0 0 0 42 42 A22 22 0 0 0 35 80 Z" fill="#1a1a1d"/>
+      </svg>
+      <svg class="hidden md:block absolute top-14 right-12 w-48 h-24 opacity-45 pointer-events-none" viewBox="0 0 200 100">
+        <path d="M30 82 H170 A24 24 0 0 0 162 36 A36 36 0 0 0 98 20 A28 28 0 0 0 45 45 A20 20 0 0 0 30 82 Z" fill="#1a1a1d"/>
+      </svg>
+
+      <!-- Parachuting Photon/Electron Mascot (Top Right like screenshot) -->
+      <div class="hidden sm:block absolute top-6 right-6 lg:right-24 w-32 sm:w-36 anim-para pointer-events-none z-10">
+        <svg viewBox="0 0 160 190" class="w-full h-auto drop-shadow-lg">
+          <!-- Parachute Canopy -->
+          <path d="M20 65 C20 15, 140 15, 140 65 Q110 55 80 65 Q50 55 20 65 Z" fill="#18181b" stroke="#121214" stroke-width="4"/>
+          <path d="M48 61 C52 25, 108 25, 112 61" fill="none" stroke="#3f3f46" stroke-width="2.5"/>
+          <!-- Parachute Strings -->
+          <line x1="25" y1="64" x2="65" y2="120" stroke="#121214" stroke-width="2.5"/>
+          <line x1="80" y1="65" x2="80" y2="118" stroke="#121214" stroke-width="2.5"/>
+          <line x1="135" y1="64" x2="95" y2="120" stroke="#121214" stroke-width="2.5"/>
+          <!-- Little Trooper Body -->
+          <ellipse cx="80" cy="136" rx="22" ry="26" fill="#fffdf7" stroke="#121214" stroke-width="3.5"/>
+          <!-- Blue Helmet -->
+          <path d="M58 130 A22 22 0 0 1 102 130 Z" fill="#48b8f0" stroke="#121214" stroke-width="3.5"/>
+          <!-- Cool Sunglasses & Grin -->
+          <rect x="65" y="131" width="13" height="8" rx="2" fill="#121214"/>
+          <rect x="82" y="131" width="13" height="8" rx="2" fill="#121214"/>
+          <line x1="78" y1="134" x2="82" y2="134" stroke="#121214" stroke-width="2.5"/>
+          <path d="M72 146 Q80 153 88 146" fill="none" stroke="#121214" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Waving Arms & Boots -->
+          <path d="M58 138 L44 126" stroke="#121214" stroke-width="4" stroke-linecap="round"/>
+          <path d="M102 138 L116 126" stroke="#121214" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="71" cy="164" rx="7" ry="4" fill="#121214"/>
+          <ellipse cx="89" cy="164" rx="7" ry="4" fill="#121214"/>
+        </svg>
+      </div>
+
+      <!-- Center Mushroom Cloud Plume + 3D Cartoon Emblem -->
+      <div class="max-w-4xl mx-auto relative z-20 flex flex-col items-center text-center">
+        <!-- Cartoon Mushroom Plume SVG -->
+        <div class="w-64 sm:w-80 -mb-14 sm:-mb-16 anim-smoke pointer-events-none">
+          <svg viewBox="0 0 320 190" class="w-full h-auto">
+            <!-- Stem -->
+            <path d="M132 180 L140 95 L180 95 L188 180 Z" fill="#d4d4d8" stroke="#121214" stroke-width="4"/>
+            <line x1="152" y1="102" x2="148" y2="175" stroke="#71717a" stroke-width="3"/>
+            <line x1="168" y1="102" x2="172" y2="175" stroke="#71717a" stroke-width="3"/>
+            <!-- Fluffy Cloud Cap -->
+            <path d="M65 105 C35 105, 25 65, 58 52 C52 22, 95 8, 125 26 C145 5, 195 8, 210 30 C245 18, 280 48, 262 78 C288 92, 272 120, 238 114 C210 124, 110 124, 82 114 C72 116, 65 110, 65 105 Z"
+              fill="#e4e4e7" stroke="#121214" stroke-width="4.5" stroke-linejoin="round"/>
+            <!-- Inner Shadow Puff -->
+            <path d="M75 102 C115 114, 205 114, 245 100" fill="none" stroke="#a1a1aa" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Main 3D Cartoon Title + Mascot Spirit -->
+        <div class="relative inline-flex flex-col items-center">
+          <div class="flex items-center justify-center gap-2 sm:gap-3">
+            <h1 class="logo-3d text-5xl sm:text-7xl md:text-8xl leading-none select-none">
+              QUANTUM<br/>BLAST
+            </h1>
+            <!-- Cute Blue Wave/Flame Mascot -->
+            <svg class="w-20 h-24 sm:w-28 sm:h-32 anim-float shrink-0 -ml-2" viewBox="0 0 130 150">
+              <path d="M65 12 C88 38, 115 62, 108 102 C102 132, 28 135, 22 100 C16 68, 42 46, 52 24 C55 38, 63 32, 65 12 Z"
+                fill="#5cd1ff" stroke="#121214" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Highlight -->
+              <path d="M40 92 C38 72, 50 56, 58 45" fill="none" stroke="#bae6fd" stroke-width="4" stroke-linecap="round"/>
+              <!-- Cartoon Eyes & Big Grin -->
+              <ellipse cx="54" cy="82" rx="7" ry="9" fill="#ffffff" stroke="#121214" stroke-width="3"/>
+              <circle cx="56" cy="83" r="3" fill="#121214"/>
+              <ellipse cx="74" cy="82" rx="7" ry="9" fill="#ffffff" stroke="#121214" stroke-width="3"/>
+              <circle cx="72" cy="83" r="3" fill="#121214"/>
+              <path d="M48 98 Q64 114 82 97 Z" fill="#ffffff" stroke="#121214" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Red Badge Ribbon ("UAS EDITION") -->
+          <div class="-mt-2 px-5 py-1 rounded-full bg-[#e63b2e] comic-box-sm transform -rotate-2">
+            <span class="font-display text-white text-base sm:text-xl tracking-wider">
+              UAS FISIKA MODERN EDITION
+            </span>
+          </div>
+        </div>
+
+        <p class="mt-4 max-w-xl text-xs sm:text-sm text-amber-100/95 font-medium bg-comicBlack/45 px-4 py-2 rounded-2xl border border-black/40">
+          Format Ujian Terpisah Sesuai Kisi-Kisi Dosen: <strong class="text-goldStar">Bagian A Pilihan Ganda (Tanpa Schrödinger)</strong> &amp; <strong class="text-iceBlue">Bagian B Esai Khusus Persamaan Schrödinger (Case 1, 2 &amp; 3 Metode Mary L. Boas)</strong>!
+        </p>
+      </div>
+
+      <!-- Bottom Jagged Silhouette Hills + TNT Detonator & Little Soldiers -->
+      <div class="absolute bottom-0 left-0 right-0 pointer-events-none">
+        <!-- Little Left Trooper + TNT Box -->
+        <div class="max-w-5xl mx-auto px-6 flex justify-between items-end -mb-2">
+          <div class="flex items-end gap-2">
+            <!-- Soldier Left -->
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100">
+              <ellipse cx="50" cy="65" rx="22" ry="24" fill="#fffdf7" stroke="#121214" stroke-width="4"/>
+              <path d="M28 58 A22 22 0 0 1 72 58 Z" fill="#3b82f6" stroke="#121214" stroke-width="4"/>
+              <circle cx="44" cy="66" r="3" fill="#121214"/>
+              <circle cx="58" cy="66" r="3" fill="#121214"/>
+              <path d="M45 75 Q52 80 59 75" fill="none" stroke="#121214" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <!-- Red TNT Detonator -->
+            <svg class="w-12 h-14 sm:w-14 sm:h-16" viewBox="0 0 70 85">
+              <line x1="35" y1="8" x2="35" y2="28" stroke="#121214" stroke-width="4"/>
+              <rect x="22" y="4" width="26" height="7" rx="3" fill="#d4d4d8" stroke="#121214" stroke-width="3"/>
+              <rect x="12" y="28" width="46" height="50" rx="6" fill="#e63b2e" stroke="#121214" stroke-width="4"/>
+              <text x="35" y="58" text-anchor="middle" fill="#ffcc00" font-family="Luckiest Guy, sans-serif" font-size="14">ħω</text>
+            </svg>
+          </div>
+          <!-- Soldier Right -->
+          <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="65" rx="22" ry="24" fill="#fffdf7" stroke="#121214" stroke-width="4"/>
+            <path d="M28 58 A22 22 0 0 1 72 58 Z" fill="#3b82f6" stroke="#121214" stroke-width="4"/>
+            <circle cx="42" cy="66" r="3" fill="#121214"/>
+            <circle cx="56" cy="66" r="3" fill="#121214"/>
+            <path d="M42 76 L58 74" stroke="#121214" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Jagged Black Treeline Divider -->
+        <svg viewBox="0 0 1440 54" class="w-full h-8 sm:h-12 block" preserveAspectRatio="none">
+          <path d="M0,54 L0,28 L45,14 L90,32 L150,12 L210,30 L280,18 L340,34 L420,10 L490,28 L560,16 L640,32 L720,12 L800,30 L880,14 L960,32 L1040,15 L1120,30 L1200,12 L1280,28 L1360,14 L1440,26 L1440,54 Z" fill="#18181a"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT ON DOODLE CHARCOAL BACKGROUND -->
+    <main class="max-w-5xl w-full mx-auto px-4 pt-8 pb-16 space-y-14">
+
+      <!-- FEATURED GAME CONSOLE SHOWCASE -->
+      <section class="flex flex-col items-center text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-800/90 border-2 border-comicBlack text-xs font-mono text-zinc-300 uppercase tracking-widest">
+          <span>★</span> SIMULASI UJIAN INTERAKTIF <span>★</span>
+        </div>
+
+        <!-- Green Island & Mascots Flanking Smartphone Console -->
+        <div class="relative w-full max-w-3xl flex flex-col md:flex-row items-center justify-center gap-6 py-2">
+          <!-- Left Mascot Holding Golden Trophy -->
+          <div class="hidden md:flex flex-col items-center anim-float">
+            <svg class="w-32 h-36" viewBox="0 0 140 160">
+              <!-- Blue Spirit -->
+              <path d="M70 15 C95 42, 118 68, 112 108 C106 138, 34 138, 28 106 C22 72, 48 48, 70 15 Z"
+                fill="#5cd1ff" stroke="#121214" stroke-width="4"/>
+              <circle cx="58" cy="76" r="6" fill="#fff" stroke="#121214" stroke-width="2.5"/>
+              <circle cx="59" cy="76" r="2.5" fill="#121214"/>
+              <circle cx="80" cy="76" r="6" fill="#fff" stroke="#121214" stroke-width="2.5"/>
+              <circle cx="79" cy="76" r="2.5" fill="#121214"/>
+              <path d="M56 92 Q70 105 84 92" fill="none" stroke="#121214" stroke-width="3" stroke-linecap="round"/>
+              <!-- Golden Trophy -->
+              <path d="M48 110 H92 L85 135 H55 Z" fill="#ffcc00" stroke="#121214" stroke-width="3.5"/>
+              <rect x="63" y="135" width="14" height="10" fill="#ffcc00" stroke="#121214" stroke-width="3"/>
+              <rect x="54" y="145" width="32" height="7" rx="2" fill="#78350f" stroke="#121214" stroke-width="3"/>
+            </svg>
+            <span class="text-[11px] font-cartoon text-goldStar bg-comicBlack px-2.5 py-0.5 rounded-full">SIAP 100 UAS!</span>
+          </div>
+
+          <!-- Center Handheld Game Console Frame (Like the iPhone frame in screenshot) -->
+          <div class="relative w-full max-w-md">
+            <!-- Pink/Magenta Starburst Sticker ("FULL GRATIS!") -->
+            <div class="absolute -top-5 -right-3 sm:-right-6 z-20 w-20 h-20 rounded-full bg-fuchsia-500 comic-box-sm flex flex-col items-center justify-center transform rotate-12 text-white font-display leading-none shadow-lg">
+              <span class="text-xs">2 MODE</span>
+              <span class="text-base text-goldStar">UAS!</span>
+            </div>
+
+            <div class="bg-[#111113] rounded-[2rem] p-3.5 sm:p-4 border-4 border-zinc-700 shadow-[0_12px_0_#09090b]">
+              <!-- Inner Island Screen -->
+              <div class="rounded-2xl overflow-hidden border-3 border-comicBlack bg-gradient-to-b from-sky-400 via-sky-200 to-islandGreen p-5 text-center space-y-4 relative">
+                <!-- Cute Green Hill & Atom Island SVG -->
+                <div class="mx-auto w-44 h-24">
+                  <svg viewBox="0 0 200 105" class="w-full h-full">
+                    <path d="M15 95 C25 35, 175 35, 185 95 Z" fill="#65b832" stroke="#121214" stroke-width="4"/>
+                    <path d="M40 95 C55 55, 145 55, 160 95 Z" fill="#84cc16"/>
+                    <!-- Cute Pink & Blue Creatures on Island -->
+                    <rect x="68" y="42" width="22" height="32" rx="10" fill="#ec4899" stroke="#121214" stroke-width="3.5"/>
+                    <circle cx="75" cy="54" r="3" fill="#fff"/>
+                    <circle cx="83" cy="54" r="3" fill="#fff"/>
+                    <rect x="104" y="50" width="26" height="24" rx="6" fill="#38bdf8" stroke="#121214" stroke-width="3.5"/>
+                    <circle cx="112" cy="60" r="2.5" fill="#121214"/>
+                    <circle cx="122" cy="60" r="2.5" fill="#121214"/>
+                  </svg>
+                </div>
+
+                <div>
+                  <h2 class="font-display text-2xl sm:text-3xl text-white drop-shadow-[0_3px_0_#121214]">
+                    PILIH ARENA UJIANMU!
+                  </h2>
+                  <p class="text-xs font-cartoon font-semibold text-comicBlack/80">
+                    Latihan Pilgan + Esai Schrödinger sesuai format ujian
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                  <button onclick="navigateView('pilgan')" class="comic-btn py-2.5 px-3 rounded-xl bg-goldStar text-comicBlack font-display text-sm sm:text-base tracking-wide">
+                    🎯 PILGAN (6 BAB)
+                  </button>
+                  <button onclick="navigateView('esai')" class="comic-btn py-2.5 px-3 rounded-xl bg-[#e63b2e] text-white font-display text-sm sm:text-base tracking-wide">
+                    📝 ESAI SCHRÖDINGER
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Photon Bee Mascot -->
+          <div class="hidden md:flex flex-col items-center anim-para">
+            <svg class="w-32 h-36" viewBox="0 0 140 160">
+              <!-- Wings -->
+              <ellipse cx="45" cy="52" rx="22" ry="12" transform="rotate(-25 45 52)" fill="#e0f2fe" stroke="#121214" stroke-width="3.5"/>
+              <ellipse cx="95" cy="52" rx="22" ry="12" transform="rotate(25 95 52)" fill="#e0f2fe" stroke="#121214" stroke-width="3.5"/>
+              <!-- Golden Photon Body -->
+              <circle cx="70" cy="85" r="34" fill="#fbbf24" stroke="#121214" stroke-width="4"/>
+              <path d="M40 85 H100 M44 100 H96" stroke="#121214" stroke-width="4"/>
+              <circle cx="58" cy="74" r="5" fill="#fff" stroke="#121214" stroke-width="2.5"/>
+              <circle cx="82" cy="74" r="5" fill="#fff" stroke="#121214" stroke-width="2.5"/>
+              <circle cx="59" cy="74" r="2" fill="#121214"/>
+              <circle cx="81" cy="74" r="2" fill="#121214"/>
+            </svg>
+            <span class="text-[11px] font-cartoon text-iceBlue bg-comicBlack px-2.5 py-0.5 rounded-full">KUANTA FOTON</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-COLUMN STUDIO SHOWCASE -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <!-- Column 1: BAGIAN A - PILIHAN GANDA -->
+        <div class="flex flex-col items-center text-center">
+          <p class="font-cartoon italic text-xs text-iceBlue mb-0.5">Tanpa Persamaan Schrödinger!</p>
+          <h3 class="section-heading-comic text-2xl text-white mb-3">A. PILIHAN GANDA</h3>
+          <!-- Cartoon Peanut/Atom Mascot -->
+          <svg class="w-28 h-24 mb-3 anim-float" viewBox="0 0 120 100">
+            <ellipse cx="60" cy="54" rx="30" ry="34" fill="#f59e0b" stroke="#121214" stroke-width="4"/>
+            <ellipse cx="50" cy="46" rx="7" ry="8" fill="#fff" stroke="#121214" stroke-width="3"/>
+            <ellipse cx="70" cy="46" rx="7" ry="8" fill="#fff" stroke="#121214" stroke-width="3"/>
+            <circle cx="51" cy="46" r="3" fill="#121214"/>
+            <circle cx="69" cy="46" r="3" fill="#121214"/>
+            <path d="M48 64 Q60 76 72 64 Z" fill="#fff" stroke="#121214" stroke-width="3"/>
+          </svg>
+          <div class="w-full flex-1 bg-charcoalCard/95 comic-box rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-xs font-mono font-bold text-goldStar uppercase">24 SOAL PILGAN + PEMBAHASAN</div>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Fokus penuh pada 6 bab non-Schrödinger: <strong>Radiasi Benda Hitam</strong>, <strong>Efek Fotolistrik</strong>, <strong>Compton &amp; de Broglie</strong>, <strong>Atom Bohr</strong>, <strong>Atom Hidrogen &amp; Zeeman</strong>, serta <strong>Laser &amp; PCF</strong>.
+              </p>
+            </div>
+            <button onclick="navigateView('pilgan')" class="comic-btn w-full py-2.5 rounded-xl bg-iceBlue text-comicBlack font-display text-sm tracking-wide">
+              MAIN PILGAN SEKARANG →
+            </button>
+          </div>
+        </div>
+
+        <!-- Column 2: BAGIAN B - ESAI SCHRÖDINGER -->
+        <div class="flex flex-col items-center text-center">
+          <p class="font-cartoon italic text-xs text-goldStar mb-0.5">Case 1, 2 &amp; 3 (Mary L. Boas)!</p>
+          <h3 class="section-heading-comic text-2xl text-white mb-3">B. ESAI SCHRÖDINGER</h3>
+          <!-- Ninja Wavefunction Mascot -->
+          <svg class="w-28 h-24 mb-3 anim-para" viewBox="0 0 120 100">
+            <circle cx="60" cy="54" r="32" fill="#d6d3d1" stroke="#121214" stroke-width="4"/>
+            <!-- Ninja Mask Slit -->
+            <rect x="35" y="42" width="50" height="16" rx="8" fill="#18181b"/>
+            <circle cx="48" cy="50" r="4.5" fill="#38bdf8"/>
+            <circle cx="72" cy="50" r="4.5" fill="#38bdf8"/>
+            <!-- Wooden Nunchucks / Staff -->
+            <line x1="14" y1="36" x2="106" y2="36" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+            <line x1="14" y1="36" x2="106" y2="36" stroke="#121214" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="w-full flex-1 bg-charcoalCard/95 comic-box rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-xs font-mono font-bold text-[#ff6b5e] uppercase">8 PAKET ESAI + TURUNAN LENGKAP</div>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Turunan separasi variabel detail &amp; 3 Cases metode <strong>Mary L. Boas</strong>: <strong>Case 1</strong> (Sumur Tak Hingga), <strong>Case 2</strong> (Potensial Tangga), dan <strong>Case 3</strong> (Osilator Harmonik Kuantum &amp; Polinomial Hermite).
+              </p>
+            </div>
+            <button onclick="navigateView('esai')" class="comic-btn w-full py-2.5 rounded-xl bg-[#e63b2e] text-white font-display text-sm tracking-wide">
+              LATIHAN ESAI BOSS →
+            </button>
+          </div>
+        </div>
+
+        <!-- Column 3: LAB SIMULASI & CODEX -->
+        <div class="flex flex-col items-center text-center">
+          <p class="font-cartoon italic text-xs text-islandGreen mb-0.5">Visualisasi 3 Cases &amp; Rumus!</p>
+          <h3 class="section-heading-comic text-2xl text-white mb-3">LAB &amp; CODEX</h3>
+          <!-- Marshmallow / Cube Scientist Mascot -->
+          <svg class="w-28 h-24 mb-3 anim-float" viewBox="0 0 120 100">
+            <rect x="34" y="24" width="52" height="58" rx="10" fill="#fffdf7" stroke="#121214" stroke-width="4"/>
+            <path d="M34 34 L86 24 L86 38 L34 42 Z" fill="#65a30d" stroke="#121214" stroke-width="3"/>
+            <circle cx="50" cy="54" r="3.5" fill="#121214"/>
+            <circle cx="70" cy="54" r="3.5" fill="#121214"/>
+            <path d="M52 67 Q60 73 68 67" fill="none" stroke="#121214" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="w-full flex-1 bg-charcoalCard/95 comic-box rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-xs font-mono font-bold text-islandGreen uppercase">SIMULATOR 3 CASES INTERAKTIF</div>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Uji langsung kurva $\psi_n(x)$ untuk <strong>Case 1</strong> (Sumur), <strong>Case 2</strong> (Tangga), dan <strong>Case 3</strong> (Osilator Harmonik $H_n(y)e^{-y^2/2}$), plus <strong>Codex Rumus</strong> $\LaTeX$.
+              </p>
+            </div>
+            <button onclick="navigateView('lab')" class="comic-btn w-full py-2.5 rounded-xl bg-islandGreen text-comicBlack font-display text-sm tracking-wide">
+              BUKA LAB SIMULASI →
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       VIEW 3: BAGIAN B — ESAI KHUSUS PERSAMAAN SCHRÖDINGER (CASE 1, 2 & 3)
+       ======================================================================= -->
+  <section id="view-esai" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+    <!-- Essay Header -->
+    <div class="bg-[#222226] comic-box rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#e63b2e] text-white font-display text-xs mb-1">
+          BAGIAN B • SOAL ESAI KHUSUS PERSAMAAN SCHRÖDINGER (METODE MARY L. BOAS)
+        </div>
+        <h2 class="section-heading-comic text-2xl sm:text-3xl text-white">
+          Arena Esai Schrödinger: Potensial Case 1, Case 2 &amp; Case 3
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-300 mt-1">
+          Dilengkapi penurunan detail separasi variabel &amp; 3 Cases metode <strong>Mary L. Boas</strong>, pengecek angka otomatis, serta kunci pembahasan dosen.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <button onclick="toggleBoasGuide()" id="btn-boas-guide"
+          class="comic-btn px-4 py-2.5 rounded-xl bg-iceBlue text-comicBlack font-display text-xs sm:text-sm">
+          📖 TURUNAN LENGKAP BOAS (3 CASES)
+        </button>
+        <div class="bg-comicBlack px-4 py-2 rounded-xl border-2 border-zinc-700 text-right">
+          <div class="text-[10px] font-mono text-zinc-400">PROGRES ESAI</div>
+          <div id="essay-progress-badge" class="font-display text-lg text-islandGreen">0 / 8 TUNTAS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expandable Detailed Derivation Drawer (Mary L. Boas Method) -->
+    <div id="boas-guide-drawer" class="hidden bg-[#1e1e23] comic-box rounded-2xl p-5 sm:p-6 space-y-5 border-iceBlue">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-comicBlack">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-goldStar text-comicBlack font-display text-xs">
+            REFERENSI PENURUNAN DETAIL • MARY L. BOAS (CH. 12 &amp; 13)
+          </span>
+          <h3 class="font-cartoon font-bold text-lg sm:text-xl text-white mt-1">
+            Turunan Lengkap Separasi Variabel &amp; 3 Cases Potensial Schrödinger
+          </h3>
+        </div>
+        <button onclick="toggleBoasGuide()" class="comic-btn px-3 py-1 rounded-lg bg-zinc-700 text-white text-xs font-bold">
+          ✕ Tutup Panduan
+        </button>
+      </div>
+
+      <!-- Step 0: Detailed Separation of Variables -->
+      <div class="bg-comicBlack/85 p-4 sm:p-5 rounded-xl border-2 border-zinc-800 space-y-3 text-xs sm:text-sm text-zinc-200 leading-relaxed">
+        <div class="font-display text-base text-goldStar">
+          0. SEPARASI VARIABEL DETAIL DARI PERSAMAAN SCHRÖDINGER BERGANTUNG WAKTU
+        </div>
+        <p>
+          Persamaan Schrödinger bergantung waktu satu dimensi untuk partikel bermassa $m$ dalam medan potensial bebas waktu $V(x)$ diberikan oleh:
+          $$-\frac{\hbar^2}{2m}\frac{\partial^2 \Psi(x,t)}{\partial x^2} + V(x)\Psi(x,t) = i\hbar\frac{\partial \Psi(x,t)}{\partial t}$$
+        </p>
+        <p>
+          <strong>Langkah 1 — Asumsi Separasi Variabel:</strong> Misalkan solusi dapat dipisahkan menjadi hasil kali fungsi spasial $\psi(x)$ saja dan fungsi temporal $T(t)$ saja:
+          $$\Psi(x,t) = \psi(x)T(t)$$
+        </p>
+        <p>
+          <strong>Langkah 2 — Substitusi Turunan Parsial:</strong> Karena $\psi(x)$ tidak bergantung pada $t$ dan $T(t)$ tidak bergantung pada $x$, maka:
+          $$\frac{\partial^2 \Psi(x,t)}{\partial x^2} = T(t)\frac{d^2\psi(x)}{dx^2}, \qquad \frac{\partial \Psi(x,t)}{\partial t} = \psi(x)\frac{dT(t)}{dt}$$
+          Substitusikan ke dalam persamaan awal:
+          $$-\frac{\hbar^2}{2m}T(t)\frac{d^2\psi(x)}{dx^2} + V(x)\psi(x)T(t) = i\hbar\psi(x)\frac{dT(t)}{dt}$$
+        </p>
+        <p>
+          <strong>Langkah 3 — Pembagian dengan $\psi(x)T(t)$:</strong> Bagi kedua ruas persamaan dengan $\psi(x)T(t)$ (dengan $\psi(x)T(t) \ne 0$):
+          $$-\frac{\hbar^2}{2m}\frac{1}{\psi(x)}\frac{d^2\psi(x)}{dx^2} + V(x) = i\hbar\frac{1}{T(t)}\frac{dT(t)}{dt}$$
+        </p>
+        <p>
+          <strong>Langkah 4 — Konstanta Separasi $E$:</strong> Ruas kiri hanya bergantung pada variabel $x$, sedangkan ruas kanan hanya bergantung pada variabel $t$. Agar kesamaan berlaku untuk semua nilai $(x,t)$, kedua ruas harus sama dengan suatu konstanta separasi yang sama, yaitu energi total $E$:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-700">
+            <div class="font-bold text-iceBlue mb-1">A. Persamaan Bagian Waktu (ODE Orde-1):</div>
+            $$i\hbar\frac{1}{T(t)}\frac{dT(t)}{dt} = E \implies \frac{dT}{T} = -\frac{iE}{\hbar}\,dt$$
+            Integralkan kedua ruas:
+            $$\ln T(t) = -\frac{iE}{\hbar}t + C_0 \implies T(t) = e^{-iEt/\hbar}$$
+            (faktor konstanta $e^{C_0}$ diserap ke dalam normalisasi $\psi(x)$).
+          </div>
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-700">
+            <div class="font-bold text-islandGreen mb-1">B. Persamaan Bagian Ruang (PSBW / ODE Orde-2):</div>
+            $$-\frac{\hbar^2}{2m}\frac{1}{\psi(x)}\frac{d^2\psi(x)}{dx^2} + V(x) = E$$
+            Kalikan kedua ruas dengan $\psi(x)$:
+            $$-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2} + V(x)\psi(x) = E\psi(x)$$
+            atau dalam bentuk standar ODE:
+            $$\frac{d^2\psi(x)}{dx^2} + \frac{2m}{\hbar^2}[E - V(x)]\psi(x) = 0$$
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Cases Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs text-zinc-200 leading-relaxed">
+        <!-- Case 1 -->
+        <div class="bg-comicBlack/85 p-4 rounded-xl border-2 border-iceBlue/50 space-y-2">
+          <div class="font-display text-sm text-iceBlue">CASE 1: SUMUR POTENSIAL TAK HINGGA</div>
+          <p>$V(x) = 0$ pada $0 < x < L$, dan $V(x) = \infty$ di luar sumur.</p>
+          <p><strong>1) PSBW:</strong> $\frac{d^2\psi}{dx^2} + k^2\psi = 0$ dengan $k = \frac{\sqrt{2mE}}{\hbar}$, solusi $\psi(x) = A\sin(kx) + B\cos(kx)$.</p>
+          <p><strong>2) Syarat Batas:</strong> $\psi(0) = 0 \implies B = 0$; $\psi(L) = 0 \implies \sin(kL) = 0 \implies k_n = \frac{n\pi}{L}$ ($n = 1,2,3,\dots$).</p>
+          <p><strong>3) Normalisasi &amp; Energi:</strong> $\int_0^L A^2\sin^2\left(\frac{n\pi x}{L}\right)dx = 1 \implies A = \sqrt{\frac{2}{L}}$:
+          $$\psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right), \quad E_n = \frac{n^2 h^2}{8mL^2}$$</p>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="bg-comicBlack/85 p-4 rounded-xl border-2 border-[#ff6b5e]/50 space-y-2">
+          <div class="font-display text-sm text-[#ff6b5e]">CASE 2: POTENSIAL TANGGA ($x = 0$)</div>
+          <p>$V(x) = 0$ ($x < 0$, Daerah I) dan $V(x) = V_0$ ($x \ge 0$, Daerah II).</p>
+          <p><strong>1) Sub-kasus 2a ($E > V_0$):</strong> $\psi_I = Ae^{ik_1x} + Be^{-ik_1x}$, $\psi_{II} = Ce^{ik_2x}$ dengan $k_1 = \frac{\sqrt{2mE}}{\hbar}$, $k_2 = \frac{\sqrt{2m(E-V_0)}}{\hbar}$. Kontinuitas $\psi(0)$ &amp; $\psi'(0)$ memberi:
+          $$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2, \quad T = \frac{4k_1k_2}{(k_1 + k_2)^2}$$</p>
+          <p><strong>2) Sub-kasus 2b ($E < V_0$):</strong> $\frac{d^2\psi_{II}}{dx^2} = \kappa^2\psi_{II}$ dengan $\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$. Karena $\psi_{II}(\infty)$ harus berhingga, $\psi_{II}(x) = Ce^{-\kappa x}$, $R = 1$, jarak penetrasi $\delta = \frac{1}{\kappa}$.</p>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="bg-comicBlack/85 p-4 rounded-xl border-2 border-islandGreen/60 space-y-2">
+          <div class="font-display text-sm text-islandGreen">CASE 3: OSILATOR HARMONIK (MARY L. BOAS)</div>
+          <p>Potensial $V(x) = \frac{1}{2}m\omega^2 x^2$ (Boas Ch. 12 Sec. 22 &amp; Ch. 13).</p>
+          <p><strong>1) Variabel Tak Berdimensi:</strong> Substitusi $y = \alpha x$ dengan $\alpha = \sqrt{\frac{m\omega}{\hbar}}$ dan $\epsilon = \frac{2E}{\hbar\omega}$ mengubah PSBW menjadi:
+          $$\frac{d^2\psi}{dy^2} + (\epsilon - y^2)\psi = 0$$</p>
+          <p><strong>2) Faktor Asimtotik &amp; Persamaan Hermite:</strong> Untuk $|y| \to \infty$, $\psi \sim e^{-y^2/2}$. Misalkan $\psi(y) = H(y)e^{-y^2/2}$, diperoleh persamaan diferensial Hermite:
+          $$H''(y) - 2y H'(y) + (\epsilon - 1)H(y) = 0$$</p>
+          <p><strong>3) Deret Pangkat &amp; Kuantisasi:</strong> Substitusi $H(y) = \sum_{k=0}^\infty a_k y^k$ memberi relasi rekursi:
+          $$a_{k+2} = \frac{2k + 1 - \epsilon}{(k+1)(k+2)}a_k$$
+          Agar deret terpotong menjadi polinomial (supaya $\psi(y) \to 0$ saat $|y| \to \infty$), haruslah $\epsilon = 2n + 1$ ($n = 0,1,2,\dots$):
+          $$E_n = \left(n + \frac{1}{2}\right)\hbar\omega, \qquad \psi_n(x) = \left(\frac{\alpha}{\sqrt{\pi}\,2^n n!}\right)^{1/2} H_n(\alpha x) e^{-\alpha^2 x^2 / 2}$$</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Essay Selector Tabs -->
+    <div id="essay-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Active Pilgan Quiz Board -->
+    <div id="pilgan-board" class="hidden grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 bg-[#222226] comic-box rounded-2xl p-5 sm:p-6 space-y-5">
+        <!-- Top Status -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-comicBlack">
+          <div class="flex items-center gap-2">
+            <button onclick="closePilganBoard()" class="comic-btn px-3 py-1 rounded-lg bg-zinc-700 text-white text-xs font-bold">
+              ← Daftar Topik
+            </button>
+            <span id="pg-topic-badge" class="px-2.5 py-1 rounded-lg bg-iceBlue text-comicBlack font-cartoon font-bold text-xs">
+              Topik
+            </span>
+          </div>
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span id="pg-streak" class="px-2.5 py-1 rounded-lg bg-comicBlack text-goldStar font-bold">Streak: 0🔥</span>
+            <span id="pg-counter" class="px-2.5 py-1 rounded-lg bg-comicBlack text-white font-bold">1 / 4</span>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <div id="pg-question" class="text-base sm:text-lg font-bold text-white leading-relaxed">
+          Soal pilihan ganda muncul di sini...
+        </div>
+
+        <!-- Hint Box -->
+        <div id="pg-hint-box" class="hidden p-3.5 rounded-xl bg-amber-400/15 border-2 border-goldStar text-amber-200 text-xs sm:text-sm">
+          <strong class="text-goldStar font-mono">💡 PETUNJUK RUMUS:</strong> <span id="pg-hint-text"></span>
+        </div>
+
+        <!-- Options -->
+        <div id="pg-options" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Lifelines & Next Button -->
+        <div class="pt-3 border-t-2 border-comicBlack flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="pg-life-5050" onclick="usePg5050()" class="comic-btn px-3 py-1.5 rounded-xl bg-zinc-800 text-iceBlue text-xs font-mono font-bold disabled:opacity-40">
+              50:50 (<span id="pg-c-5050">2</span>)
+            </button>
+            <button id="pg-life-hint" onclick="usePgHint()" class="comic-btn px-3 py-1.5 rounded-xl bg-zinc-800 text-goldStar text-xs font-mono font-bold disabled:opacity-40">
+              💡 Rumus (<span id="pg-c-hint">2</span>)
+            </button>
+            <button id="pg-life-skip" onclick="usePgSkip()" class="comic-btn px-3 py-1.5 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-mono font-bold disabled:opacity-40">
+              ⏭️ Lewati (<span id="pg-c-skip">1</span>)
+            </button>
+          </div>
+
+          <button id="pg-next-btn" onclick="nextPgQuestion()" class="hidden comic-btn px-5 py-2 rounded-xl bg-islandGreen text-comicBlack font-display text-sm">
+            SOAL BERIKUTNYA →
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Step-by-Step Lecturer Solution -->
+      <div class="lg:col-span-1 bg-[#222226] comic-box rounded-2xl p-5 flex flex-col justify-between">
+        <div id="pg-sol-empty" class="my-auto text-center py-8 space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-comicBlack border-2 border-zinc-700 flex items-center justify-center text-2xl">
+            🎯
+          </div>
+          <h4 class="font-cartoon font-bold text-white text-base">Pembahasan Langkah Demi Langkah</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Jawab soal di sebelah kiri untuk membuka rincian <span class="text-iceBlue font-mono">Diketahui, Ditanya, Penyelesaian</span> dan memperoleh tambahan XP!
+          </p>
+        </div>
+
+        <div id="pg-sol-filled" class="hidden space-y-3">
+          <div id="pg-sol-status" class="p-3 rounded-xl font-cartoon font-bold text-sm comic-box-sm">
+            Status
+          </div>
+          <div class="text-xs font-mono uppercase text-goldStar font-bold">Rincian Jawaban:</div>
+          <div id="pg-sol-steps" class="text-xs sm:text-sm text-zinc-200 space-y-2.5 bg-comicBlack/80 p-3.5 rounded-xl border-2 border-zinc-800 leading-relaxed">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pilgan End Summary -->
+    <div id="pilgan-summary" class="hidden max-w-xl mx-auto bg-[#222226] comic-box rounded-2xl p-6 sm:p-8 text-center space-y-5">
+      <div id="pg-sum-stars" class="text-4xl text-goldStar tracking-widest">★★★</div>
+      <h3 class="section-heading-comic text-2xl sm:text-3xl text-white">Sesi Pilihan Ganda Selesai!</h3>
+      <p id="pg-sum-desc" class="text-sm text-zinc-300">Ringkasan hasil latihan</p>
+      <div class="grid grid-cols-3 gap-3 font-mono">
+        <div class="bg-comicBlack p-3 rounded-xl border border-zinc-800">
+          <div class="text-[10px] text-zinc-400">SKOR</div>
+          <div id="pg-sum-score" class="text-lg font-bold text-islandGreen">4/4</div>
+        </div>
+        <div class="bg-comicBlack p-3 rounded-xl border border-zinc-800">
+          <div class="text-[10px] text-zinc-400">XP DIDAPAT</div>
+          <div id="pg-sum-xp" class="text-lg font-bold text-goldStar">+200</div>
+        </div>
+        <div class="bg-comicBlack p-3 rounded-xl border border-zinc-800">
+          <div class="text-[10px] text-zinc-400">MAX STREAK</div>
+          <div id="pg-sum-streak" class="text-lg font-bold text-iceBlue">4x</div>
+        </div>
+      </div>
+      <button onclick="closePilganBoard()" class="comic-btn px-6 py-2.5 rounded-xl bg-iceBlue text-comicBlack font-display text-sm">
+        KEMBALI KE PILIHAN TOPIK
+      </button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       VIEW 3: BAGIAN B — ESAI KHUSUS PERSAMAAN SCHRÖDINGER (CASE 1 & CASE 2)
+       ======================================================================= -->
+  <section id="view-esai" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+    <!-- Essay Header -->
+    <div class="bg-[#222226] comic-box rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#e63b2e] text-white font-display text-xs mb-1">
+          BAGIAN B • SOAL ESAI KHUSUS PERSAMAAN SCHRÖDINGER
+        </div>
+        <h2 class="section-heading-comic text-2xl sm:text-3xl text-white">
+          Arena Esai Schrödinger: Potensial Case 1 &amp; Case 2
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-300 mt-1">
+          Berlatih menulis uraian sistematis (<span class="text-goldStar font-mono">Diketahui, Ditanya, Penyelesaian</span>), uji hasil hitunganmu pada kotak pengecek otomatis, lalu cocokkan dengan kunci pembahasan dosen!
+        </p>
+      </div>
+      <div class="bg-comicBlack px-4 py-2.5 rounded-xl border-2 border-zinc-700 text-right shrink-0">
+        <div class="text-[10px] font-mono text-zinc-400">PROGRES ESAI</div>
+        <div id="essay-progress-badge" class="font-display text-xl text-islandGreen">0 / 6 TUNTAS</div>
+      </div>
+    </div>
+
+    <!-- Essay Selector Tabs -->
+    <div id="essay-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Active Essay Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left 7 Cols: Problem Statement + Scratchpad + Numerical Auto-Checker -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-[#222226] comic-box rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="es-tag" class="px-3 py-1 rounded-lg bg-[#e63b2e] text-white font-cartoon font-bold text-xs">
+              CASE 1 • SUMUR TAK HINGGA
+            </span>
+            <span id="es-status-pill" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 font-mono text-xs">
+              Belum Selesai
+            </span>
+          </div>
+
+          <h3 id="es-title" class="font-cartoon font-bold text-lg sm:text-xl text-goldStar">
+            Judul Soal Esai
+          </h3>
+
+          <div id="es-prompt" class="text-sm sm:text-base text-zinc-100 leading-relaxed bg-comicBlack/65 p-4 rounded-xl border-2 border-zinc-800">
+            Deskripsi soal esai...
+          </div>
+
+          <!-- Numerical Checkpoint Box (If essay has numerical answers) -->
+          <div id="es-num-box" class="p-4 rounded-xl bg-iceBlue/10 border-2 border-iceBlue/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-cartoon font-bold text-xs sm:text-sm text-iceBlue">
+                🔢 Uji Hasil Hitunganmu Sebelum Buka Kunci:
+              </span>
+              <span class="text-[11px] font-mono text-zinc-400">Toleransi ±5%</span>
+            </div>
+            <div id="es-num-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Input fields rendered dynamically -->
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="verifyEssayNumbers()" class="comic-btn px-4 py-2 rounded-xl bg-iceBlue text-comicBlack font-display text-xs sm:text-sm">
+                CEK ANGKA JAWABAN ✓
+              </button>
+              <span id="es-num-feedback" class="text-xs font-cartoon font-bold"></span>
+            </div>
+          </div>
+
+          <!-- Student Essay Scratchpad -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="es-scratchpad" class="text-xs font-cartoon font-bold text-zinc-300">
+                ✍️ Lembar Coretan / Draft Jawaban Esai (Diketahui, Ditanya, Penyelesaian):
+              </label>
+              <button onclick="insertEssayTemplate()" class="text-[11px] font-mono text-goldStar hover:underline">
+                + Sisipkan Template Diketahui/Ditanya
+              </button>
+            </div>
+            <textarea id="es-scratchpad" rows="6" placeholder="Tuliskan langkah penurunan persamaan Schrödinger, syarat batas, atau analisis fisis di sini..."
+              class="w-full rounded-xl bg-creamPaper text-comicBlack p-3.5 text-sm font-sans border-3 border-comicBlack focus:outline-none focus:ring-2 focus:ring-goldStar"></textarea>
+          </div>
+
+          <!-- Toggle Official Solution Key -->
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="toggleEssaySolution()" id="btn-toggle-es-sol"
+              class="comic-btn px-5 py-2.5 rounded-xl bg-goldStar text-comicBlack font-display text-sm tracking-wide">
+              🔑 BUKA KUNCI PEMBAHASAN DOSEN
+            </button>
+
+            <button onclick="markEssayComplete()" id="btn-complete-essay"
+              class="comic-btn px-4 py-2.5 rounded-xl bg-islandGreen text-comicBlack font-display text-sm tracking-wide">
+              ★ TANDAI PAHAM (+120 XP)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Official Lecturer Solution & Self-Grading Rubric -->
+      <div class="lg:col-span-5">
+        <div class="bg-[#222226] comic-box rounded-2xl p-5 h-full flex flex-col justify-between">
+          <div id="es-sol-locked" class="my-auto text-center py-10 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-comicBlack border-2 border-zinc-700 flex items-center justify-center text-3xl">
+              🔒
+            </div>
+            <h4 class="font-display text-lg text-white">Kunci Pembahasan Terkunci</h4>
+            <p class="text-xs text-zinc-400 leading-relaxed max-w-xs mx-auto">
+              Coba kerjakan dulu di lembar coretan atau uji angka jawabanmu. Klik <strong class="text-goldStar">"Buka Kunci Pembahasan Dosen"</strong> untuk melihat uraian lengkap beserta rubrik penilaian esai!
+            </p>
+          </div>
+
+          <div id="es-sol-unlocked" class="hidden space-y-4">
+            <div class="p-3 rounded-xl bg-islandGreen/20 border-2 border-islandGreen text-islandGreen font-cartoon font-bold text-sm">
+              ✅ Pembahasan Model Jawaban UAS
+            </div>
+
+            <div id="es-sol-body" class="text-xs sm:text-sm text-zinc-100 space-y-3 bg-comicBlack/85 p-4 rounded-xl border-2 border-zinc-800 leading-relaxed">
+              <!-- Official solution rendered here -->
+            </div>
+
+            <!-- Self-Check Rubric -->
+            <div class="p-3.5 rounded-xl bg-zinc-900 border-2 border-zinc-700 space-y-2">
+              <div class="text-xs font-cartoon font-bold text-goldStar">
+                📋 Ceklis Poin Penilaian Dosen (Pastikan ada di jawabanmu):
+              </div>
+              <div id="es-rubric-list" class="space-y-1.5 text-xs text-zinc-300">
+                <!-- Checkboxes -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       VIEW 4: INTERACTIVE QUANTUM LAB (SCHRÖDINGER CASE 1, 2 & 3 VISUALIZER)
+       ======================================================================= -->
+  <section id="view-lab" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+    <div class="bg-[#222226] comic-box rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-islandGreen text-comicBlack font-display text-xs mb-1">
+          LABORATORIUM VISUAL • SCHRÖDINGER SIMULATOR (3 CASES)
+        </div>
+        <h2 class="section-heading-comic text-2xl sm:text-3xl text-white">
+          Simulator Potensial Case 1, Case 2 &amp; Case 3
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-300 mt-1">
+          Amati langsung bentuk fungsi gelombang $\psi(x)$ dan rapat peluang $|\psi(x)|^2$ untuk membantu pemahaman soal esai Schrödinger.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="lab-btn-c1" onclick="setLabCase(1)" class="comic-btn px-3.5 py-2 rounded-xl bg-iceBlue text-comicBlack font-display text-xs sm:text-sm">
+          CASE 1: SUMUR TAK HINGGA
+        </button>
+        <button id="lab-btn-c2" onclick="setLabCase(2)" class="comic-btn px-3.5 py-2 rounded-xl bg-zinc-800 text-white font-display text-xs sm:text-sm">
+          CASE 2: POTENSIAL TANGGA
+        </button>
+        <button id="lab-btn-c3" onclick="setLabCase(3)" class="comic-btn px-3.5 py-2 rounded-xl bg-zinc-800 text-white font-display text-xs sm:text-sm">
+          CASE 3: OSILATOR HARMONIK
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- Controls Panel -->
+      <div class="bg-[#222226] comic-box rounded-2xl p-5 space-y-5">
+        <!-- Case 1 Sliders -->
+        <div id="lab-ctrl-1" class="space-y-4">
+          <div class="font-display text-base text-iceBlue">Parameter Case 1 ($0 < x < L$)</div>
+          <div>
+            <div class="flex justify-between text-xs font-cartoon font-bold mb-1">
+              <span>Bilangan Kuantum ($n$)</span>
+              <span id="lab-v-n" class="text-goldStar font-mono">n = 1</span>
+            </div>
+            <input type="range" id="lab-s-n" min="1" max="6" step="1" value="1" oninput="renderLabCanvas()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-cartoon font-bold mb-1">
+              <span>Lebar Sumur ($L$)</span>
+              <span id="lab-v-L" class="text-goldStar font-mono">0.20 nm</span>
+            </div>
+            <input type="range" id="lab-s-L" min="0.10" max="0.50" step="0.05" value="0.20" oninput="renderLabCanvas()" class="w-full">
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-comicBlack border-2 border-zinc-800 space-y-1.5 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Energi Eigen ($E_n$):</span>
+              <span id="lab-o-E" class="text-islandGreen font-bold">9.40 eV</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Jumlah Simpul Interior:</span>
+              <span id="lab-o-nodes" class="text-goldStar font-bold">0 simpul</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Panjang Gelombang ($\lambda_n$):</span>
+              <span id="lab-o-lam" class="text-iceBlue font-bold">0.400 nm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 2 Sliders -->
+        <div id="lab-ctrl-2" class="hidden space-y-4">
+          <div class="font-display text-base text-[#ff6b5e]">Parameter Case 2 (Tangga di $x = 0$)</div>
+          <div>
+            <div class="flex justify-between text-xs font-cartoon font-bold mb-1">
+              <span>Energi Elektron ($E$)</span>
+              <span id="lab-v-E" class="text-iceBlue font-mono">4.0 eV</span>
+            </div>
+            <input type="range" id="lab-s-E" min="1.0" max="20.0" step="0.5" value="4.0" oninput="renderLabCanvas()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-cartoon font-bold mb-1">
+              <span>Tinggi Potensial ($V_0$)</span>
+              <span id="lab-v-V0" class="text-goldStar font-mono">9.0 eV</span>
+            </div>
+            <input type="range" id="lab-s-V0" min="2.0" max="18.0" step="0.5" value="9.0" oninput="renderLabCanvas()" class="w-full">
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-comicBlack border-2 border-zinc-800 space-y-1.5 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Sub-Kasus:</span>
+              <span id="lab-o-reg" class="text-goldStar font-bold">E &lt; V₀ (Peluruhan)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Refleksi ($R$):</span>
+              <span id="lab-o-R" class="text-[#ff6b5e] font-bold">100.0%</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Transmisi ($T$):</span>
+              <span id="lab-o-T" class="text-islandGreen font-bold">0.0%</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Penetrasi ($\delta = 1/\kappa$):</span>
+              <span id="lab-o-extra-val" class="text-iceBlue font-bold">0.087 nm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 3 Sliders: Harmonic Oscillator -->
+        <div id="lab-ctrl-3" class="hidden space-y-4">
+          <div class="font-display text-base text-islandGreen">Parameter Case 3 ($V(x) = \frac{1}{2}m\omega^2 x^2$)</div>
+          <div>
+            <div class="flex justify-between text-xs font-cartoon font-bold mb-1">
+              <span>Bilangan Kuantum ($n = 0, 1, 2, 3, 4$)</span>
+              <span id="lab-v-ho-n" class="text-goldStar font-mono">n = 0</span>
+            </div>
+            <input type="range" id="lab-s-ho-n" min="0" max="4" step="1" value="0" oninput="renderLabCanvas()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-cartoon font-bold mb-1">
+              <span>Kuanta Energi ($\hbar\omega$)</span>
+              <span id="lab-v-hw" class="text-iceBlue font-mono">0.40 eV</span>
+            </div>
+            <input type="range" id="lab-s-hw" min="0.10" max="1.00" step="0.05" value="0.40" oninput="renderLabCanvas()" class="w-full">
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-comicBlack border-2 border-zinc-800 space-y-1.5 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Energi $E_n = (n + \frac{1}{2})\hbar\omega$:</span>
+              <span id="lab-o-ho-E" class="text-islandGreen font-bold">0.20 eV</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Parameter Boas ($\epsilon = 2n+1$):</span>
+              <span id="lab-o-ho-eps" class="text-goldStar font-bold">ε = 1</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Polinomial Hermite $H_n(y)$:</span>
+              <span id="lab-o-ho-herm" class="text-iceBlue font-bold">1</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Titik Balik Klasik ($y_{\text{maks}}$):</span>
+              <span id="lab-o-ho-turn" class="text-[#ff6b5e] font-bold">±1.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="lab-note" class="p-3.5 rounded-xl bg-zinc-900 border-2 border-zinc-700 text-xs text-zinc-300 leading-relaxed">
+          Pada <strong>Case 1</strong>, syarat batas $\psi(0) = \psi(L) = 0$ mengkuantisasi energi menjadi $E_n = n^2 E_1$.
+        </div>
+      </div>
+
+      <!-- Canvas Display -->
+      <div class="lg:col-span-2 bg-[#222226] comic-box rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 id="lab-canvas-title" class="font-cartoon font-bold text-white text-base">
+              Visualisasi Fungsi Gelombang Case 1
+            </h3>
+            <p id="lab-canvas-sub" class="text-xs text-zinc-400">
+              Kurva Biru: $\psi(x)$ | Arsiran Hijau/Kuning: Rapat Peluang $|\psi(x)|^2$
+            </p>
+          </div>
+        </div>
+        <div class="w-full h-72 sm:h-80 bg-comicBlack rounded-xl border-3 border-zinc-800 overflow-hidden">
+          <canvas id="labCanvas" class="w-full h-full block"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       VIEW 5: CODEX RUMUS CEPAT (TAGGED PILGAN VS ESAI SCHRÖDINGER)
+       ======================================================================= -->
+  <section id="view-codex" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+    <div class="bg-[#222226] comic-box rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-goldStar text-comicBlack font-display text-xs mb-1">
+          CODEX RUMUS UAS • TERPISAH PILGAN VS ESAI
+        </div>
+        <h2 class="section-heading-comic text-2xl sm:text-3xl text-white">
+          Bank Rumus Lengkap 7 Modul Perkuliahan
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-300 mt-1">
+          Setiap kartu diberi label <span class="text-iceBlue font-bold">[PILGAN]</span> atau <span class="text-[#ff6b5e] font-bold">[ESAI SCHRÖDINGER]</span> dengan tampilan rumus $\LaTeX$ rapi.
+        </p>
+      </div>
+    </div>
+
+    <div id="codex-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CARTOON VOLCANO FOOTER
+       ======================================================================= -->
+  <footer class="relative mt-auto pt-12 overflow-hidden">
+    <!-- Cartoon Blue Volcano & Smoke Plume SVG -->
+    <div class="max-w-4xl mx-auto px-4 flex flex-col items-center pointer-events-none select-none">
+      <svg viewBox="0 0 700 220" class="w-full max-w-2xl h-auto -mb-1">
+        <!-- Fluffy White Steam Puff -->
+        <path d="M295 95 C270 95, 265 65, 290 55 C285 28, 325 16, 350 32 C375 15, 415 28, 408 56 C432 68, 422 96, 395 94 Z"
+          fill="#f4f4f5" stroke="#121214" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Blue Cartoon Volcano Mountain -->
+        <path d="M180 218 L310 92 L390 92 L520 218 Z" fill="#48b8f0" stroke="#121214" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Snow/Lava Rim -->
+        <path d="M310 92 L390 92 L404 115 L378 106 L355 122 L335 105 L302 116 Z" fill="#e0f2fe" stroke="#121214" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- Happy Volcano Face -->
+        <circle cx="335" cy="148" r="5" fill="#121214"/>
+        <circle cx="368" cy="148" r="5" fill="#121214"/>
+        <path d="M334 164 Q352 184 370 164 Z" fill="#e63b2e" stroke="#121214" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- Left & Right Silhouette Hills -->
+        <path d="M0 218 Q110 165 230 218 Z" fill="#121214"/>
+        <path d="M470 218 Q590 165 700 218 Z" fill="#121214"/>
+      </svg>
+    </div>
+
+    <!-- Solid Dark Bottom Credit Bar (Ready for GitHub Pages) -->
+    <div class="bg-[#101012] border-t-4 border-comicBlack py-5 px-4">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-iceBlue text-comicBlack font-display text-sm">QB</span>
+          <div class="text-xs text-zinc-400">
+            <strong class="text-white">QUANTUM BLAST — UAS Fisika Modern</strong><br/>
+            Format Ujian: Bagian A Pilgan (Non-Schrödinger) &amp; Bagian B Esai (Schrödinger Case 1, 2 &amp; 3 — Mary L. Boas)
+          </div>
+        </div>
+        <div class="text-[11px] font-mono text-zinc-400">
+          $h = 6{,}626\times 10^{-34}\text{ J}\cdot\text{s} \;\bullet\; c = 3\times 10^8\text{ m/s} \;\bullet\; m_e = 9{,}11\times 10^{-31}\text{ kg} \;\bullet\; hc \approx 1240\text{ eV}\cdot\text{nm}$
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       JAVASCRIPT GAME ENGINE
+       ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 0. KATEX AUTO-RENDER HELPER
+    // -------------------------------------------------------------------------
+    function typesetMath(targetEl) {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(targetEl || document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. SYNTH SOUND EFFECTS (TONE.JS - SELF-CONTAINED)
+    // -------------------------------------------------------------------------
+    let soundOn = true;
+    let synth = null;
+
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        if (!synth && typeof Tone !== 'undefined') {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.12, sustain: 0.04, release: 0.25 }
+          }).toDestination();
+          synth.volume.value = -10;
+        }
+        if (Tone.context.state !== 'running') Tone.start();
+        const now = Tone.now();
+        if (type === 'click') synth.triggerAttackRelease('G5', '32n', now);
+        else if (type === 'good') synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+        else if (type === 'bad') synth.triggerAttackRelease(['D3', 'Ab2'], '8n', now);
+        else if (type === 'win') {
+          synth.triggerAttackRelease('C5', '16n', now);
+          synth.triggerAttackRelease('E5', '16n', now + 0.09);
+          synth.triggerAttackRelease('G5', '16n', now + 0.18);
+          synth.triggerAttackRelease('C6', '8n', now + 0.27);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('sound-icon').textContent = soundOn ? '🔊' : '🔇';
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. DATA: PART A — MULTIPLE CHOICE (STRICTLY NO SCHRÖDINGER!)
+    // -------------------------------------------------------------------------
+    const PILGAN_TOPICS = [
+      { id: 1, title: "Radiasi Benda Hitam", icon: "🔥", desc: "Hukum Wien, Stefan-Boltzmann, Bencana UV & Kuantisasi Planck", badgeColor: "bg-amber-400 text-comicBlack" },
+      { id: 2, title: "Efek Fotolistrik", icon: "⚡", desc: "Foton Einstein, Fungsi Kerja $\\Phi$, Frekuensi Ambang & Potensial Henti", badgeColor: "bg-yellow-300 text-comicBlack" },
+      { id: 3, title: "Compton & Dualisme", icon: "🌊", desc: "Hamburan Compton, de Broglie, Celah Ganda & Ketidakpastian", badgeColor: "bg-iceBlue text-comicBlack" },
+      { id: 4, title: "Model Atom Bohr", icon: "🪐", desc: "Tingkat Energi $E_n$, Deret Balmer/Lyman, Eksitasi Tumbukan & Orbit", badgeColor: "bg-islandGreen text-comicBlack" },
+      { id: 5, title: "Atom Hidrogen & Zeeman", icon: "🧲", desc: "Bilangan Kuantum $(n,l,m_l,m_s)$, Momentum Sudut, Aturan Seleksi & Zeeman", badgeColor: "bg-fuchsia-400 text-comicBlack" },
+      { id: 6, title: "Light, Laser & Fotonik", icon: "🔦", desc: "Stimulated Emission, Population Inversion, Serat Optik & PCF", badgeColor: "bg-[#ff6b5e] text-white" }
+    ];
+
+    const PILGAN_QUESTIONS = [
+      // --- TOPIK 1: RADIASI BENDA HITAM ---
+      {
+        id: "pg1_1", topic: 1,
+        q: "Sebuah benda hitam ideal bersuhu mutlak $T = 6000\\text{ K}$ memancarkan spektrum radiasi termal. Berapakah panjang gelombang puncak ($\\lambda_{\\text{maks}}$) dan energi foton pada puncak tersebut? ($b = 2{,}898 \\times 10^{-3}\\text{ m}\\cdot\\text{K}$; $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$)",
+        hint: "Gunakan Hukum Pergeseran Wien: $\\lambda_{\\text{maks}} \\cdot T = b$, lalu $E = \\frac{hc}{\\lambda_{\\text{maks}}}$.",
+        options: [
+          "$\\lambda_{\\text{maks}} = 483\\text{ nm}$ dan $E \\approx 2{,}57\\text{ eV}$",
+          "$\\lambda_{\\text{maks}} = 483\\text{ nm}$ dan $E \\approx 1{,}89\\text{ eV}$",
+          "$\\lambda_{\\text{maks}} = 580\\text{ nm}$ dan $E \\approx 2{,}14\\text{ eV}$",
+          "$\\lambda_{\\text{maks}} = 365\\text{ nm}$ dan $E \\approx 3{,}40\\text{ eV}$"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $T = 6000\\text{ K}$, $b = 2{,}898 \\times 10^{-3}\\text{ m}\\cdot\\text{K}$, $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$.",
+          "<strong>Ditanya:</strong> Panjang gelombang puncak $\\lambda_{\\text{maks}}$ dan energi foton $E$.",
+          "<strong>Penyelesaian:</strong><br>1) $\\lambda_{\\text{maks}} = \\frac{b}{T} = \\frac{2{,}898 \\times 10^{-3}}{6000} = 4{,}83 \\times 10^{-7}\\text{ m} = \\mathbf{483\\text{ nm}}$.<br>2) $E = \\frac{hc}{\\lambda_{\\text{maks}}} = \\frac{1240}{483} \\approx \\mathbf{2{,}57\\text{ eV}}$."
+        ]
+      },
+      {
+        id: "pg1_2", topic: 1,
+        q: "Apabila suhu mutlak permukaan sebuah bintang (dianggap benda hitam sempurna) naik menjadi $2$ kali suhu semula, maka daya radiasi total yang dipancarkan per satuan luas permukaan menjadi...",
+        hint: "Hukum Stefan-Boltzmann: $R = \\sigma T^4$.",
+        options: [
+          "$16$ kali semula",
+          "$8$ kali semula",
+          "$4$ kali semula",
+          "$2$ kali semula"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $T_2 = 2 T_1$; Hukum Stefan-Boltzmann $R = \\sigma T^4$.",
+          "<strong>Penyelesaian:</strong> $\\frac{R_2}{R_1} = \\left(\\frac{T_2}{T_1}\\right)^4 = 2^4 = \\mathbf{16\\text{ kali semula}}$."
+        ]
+      },
+      {
+        id: "pg1_3", topic: 1,
+        q: "Terobosan utama hipotesis Max Planck (1900) yang berhasil meruntuhkan 'bencana ultraviolet' (<em>ultraviolet catastrophe</em>) pada kurva radiasi benda hitam adalah...",
+        hint: "Pertukaran energi osilator dinding rongga terjadi dalam paket-paket diskrit.",
+        options: [
+          "Energi osilator terkuantisasi dalam paket diskrit $E = n h f$ sehingga mode frekuensi tinggi tidak tereksitasi bebas",
+          "Cepat rambat cahaya dalam rongga berubah sebanding dengan kuadrat suhu ($c \\propto T^2$)",
+          "Elektron di dinding rongga memiliki massa diam nol pada suhu tinggi",
+          "Intensitas radiasi selalu berbanding lurus dengan kuadrat panjang gelombang ($I \\propto \\lambda^2$)"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Analisis Fisis:</strong> Pendekatan klasik Rayleigh-Jeans memprediksi intensitas menuju tak hingga saat $\\lambda \\to 0$. Planck mempostulatkan kuantisasi energi $E = n h f$, sehingga pada frekuensi sangat tinggi ($hf \\gg k_B T$) peluang eksitasi turun drastis menuju nol."
+        ]
+      },
+      {
+        id: "pg1_4", topic: 1,
+        q: "Sebuah osilator molekuler bergetar dengan frekuensi $f = 5{,}0 \\times 10^{13}\\text{ Hz}$. Berapakah selisih energi minimum antara dua tingkat energi berdekatan menurut kuantisasi Planck? ($h = 6{,}626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$)",
+        hint: "Selisih tingkat energi berdekatan ($\\Delta n = 1$) adalah $\\Delta E = h f$.",
+        options: [
+          "$3{,}313 \\times 10^{-20}\\text{ J}$ ($\\approx 0{,}207\\text{ eV}$)",
+          "$1{,}325 \\times 10^{-47}\\text{ J}$ ($\\approx 8{,}27 \\times 10^{-29}\\text{ eV}$)",
+          "$6{,}626 \\times 10^{-21}\\text{ J}$ ($\\approx 0{,}041\\text{ eV}$)",
+          "$1{,}656 \\times 10^{-19}\\text{ J}$ ($\\approx 1{,}03\\text{ eV}$)"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $f = 5{,}0 \\times 10^{13}\\text{ Hz}$, $h = 6{,}626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$.",
+          "<strong>Penyelesaian:</strong> $\\Delta E = h f = (6{,}626 \\times 10^{-34})(5{,}0 \\times 10^{13}) = \\mathbf{3{,}313 \\times 10^{-20}\\text{ J}}$ ($\\approx 0{,}207\\text{ eV}$)."
+        ]
+      },
+
+      // --- TOPIK 2: EFEK FOTOLISTRIK ---
+      {
+        id: "pg2_1", topic: 2,
+        q: "Permukaan logam dengan fungsi kerja $\\Phi = 2{,}20\\text{ eV}$ disinari cahaya monokromatik berpanjang gelombang $\\lambda = 400\\text{ nm}$. Berapakah energi kinetik maksimum fotoelektron dan potensial hentinya ($V_0$)? ($hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$)",
+        hint: "Gunakan $K_{\\text{maks}} = \\frac{hc}{\\lambda} - \\Phi$, dan $V_0 = \\frac{K_{\\text{maks}}}{e}$.",
+        options: [
+          "$K_{\\text{maks}} = 0{,}90\\text{ eV}$ dan $V_0 = 0{,}90\\text{ V}$",
+          "$K_{\\text{maks}} = 3{,}10\\text{ eV}$ dan $V_0 = 3{,}10\\text{ V}$",
+          "$K_{\\text{maks}} = 5{,}30\\text{ eV}$ dan $V_0 = 5{,}30\\text{ V}$",
+          "Tidak ada elektron yang lepas karena $\\lambda$ terlalu kecil"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $\\Phi = 2{,}20\\text{ eV}$, $\\lambda = 400\\text{ nm}$.",
+          "<strong>Penyelesaian:</strong><br>1) $E_{\\text{foton}} = \\frac{1240}{400} = 3{,}10\\text{ eV}$.<br>2) $K_{\\text{maks}} = 3{,}10 - 2{,}20 = \\mathbf{0{,}90\\text{ eV}} \\implies V_0 = \\mathbf{0{,}90\\text{ V}}$."
+        ]
+      },
+      {
+        id: "pg2_2", topic: 2,
+        q: "Dalam eksperimen efek fotolistrik pada frekuensi cahaya di atas frekuensi ambang ($f > f_0$), jika intensitas cahaya dinaikkan menjadi $3$ kali lipat pada frekuensi tetap, maka...",
+        hint: "Intensitas menentukan jumlah foton per detik, bukan energi tiap foton.",
+        options: [
+          "Arus fotoelektron menjadi $3$ kali lipat, sedangkan $K_{\\text{maks}}$ dan $V_0$ tetap",
+          "Energi kinetik maksimum $K_{\\text{maks}}$ menjadi $3$ kali lipat",
+          "Potensial henti $V_0$ meningkat menjadi $3$ kali lipat",
+          "Fungsi kerja logam $\\Phi$ berkurang menjadi sepertiganya"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Analisis Fisis:</strong> Karena frekuensi $f$ tetap, energi tiap foton $E = hf$ tidak berubah sehingga $K_{\\text{maks}} = hf - \\Phi$ dan potensial henti $V_0$ tetap. Kenaikan intensitas $3\\times$ melipatgandakan jumlah foton per detik sehingga <strong>arus fotoelektron menjadi $3$ kali lipat</strong>."
+        ]
+      },
+      {
+        id: "pg2_3", topic: 2,
+        q: "Suatu logam kalium memiliki fungsi kerja $\\Phi = 2{,}00\\text{ eV}$. Panjang gelombang ambang ($\\lambda_0$) maksimum cahaya agar masih mampu melepaskan elektron dari kalium adalah... ($hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$)",
+        hint: "Saat ambang, $K_{\\text{maks}} = 0$ sehingga $\\Phi = \\frac{hc}{\\lambda_0}$.",
+        options: [
+          "$620\\text{ nm}$",
+          "$413\\text{ nm}$",
+          "$248\\text{ nm}$",
+          "$826\\text{ nm}$"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $\\Phi = 2{,}00\\text{ eV}$, $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$.",
+          "<strong>Penyelesaian:</strong> $\\lambda_0 = \\frac{hc}{\\Phi} = \\frac{1240}{2{,}00} = \\mathbf{620\\text{ nm}}$."
+        ]
+      },
+      {
+        id: "pg2_4", topic: 2,
+        q: "Pada grafik potensial henti $V_0$ terhadap frekuensi cahaya $f$ dalam percobaan efek fotolistrik, kemiringan (gradien) garis lurus yang terbentuk bernilai sama dengan...",
+        hint: "Ubah $e V_0 = h f - \\Phi$ ke bentuk persamaan garis lurus $V_0 = m f + c$.",
+        options: [
+          "$\\dfrac{h}{e}$ (konstanta Planck dibagi muatan elektron)",
+          "$h \\cdot e$ (konstanta Planck dikali muatan elektron)",
+          "$\\dfrac{\\Phi}{h}$ (fungsi kerja dibagi konstanta Planck)",
+          "$\\dfrac{c}{h}$ (cepat rambat cahaya dibagi konstanta Planck)"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Penurunan:</strong> $V_0 = \\left(\\frac{h}{e}\\right) f - \\frac{\\Phi}{e}$. Gradien grafik $V_0$ vs $f$ adalah $\\mathbf{\\frac{h}{e}}$ untuk semua jenis logam."
+        ]
+      },
+
+      // --- TOPIK 3: COMPTON & DUALISME ---
+      {
+        id: "pg3_1", topic: 3,
+        q: "Foton sinar-X berpanjang gelombang awal $\\lambda = 0{,}0500\\text{ nm}$ menumbuk elektron bebas yang diam dan terhambur pada sudut $\\theta = 90^\\circ$. Panjang gelombang foton terhambur $\\lambda'$ adalah... ($\\lambda_C = \\frac{h}{m_e c} \\approx 0{,}00243\\text{ nm}$)",
+        hint: "$\\Delta\\lambda = \\lambda' - \\lambda = \\lambda_C (1 - \\cos\\theta)$.",
+        options: [
+          "$0{,}05243\\text{ nm}$",
+          "$0{,}05486\\text{ nm}$",
+          "$0{,}04757\\text{ nm}$",
+          "$0{,}05000\\text{ nm}$"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $\\lambda = 0{,}0500\\text{ nm}$, $\\theta = 90^\\circ$ ($\\cos 90^\\circ = 0$), $\\lambda_C = 0{,}00243\\text{ nm}$.",
+          "<strong>Penyelesaian:</strong> $\\Delta\\lambda = 0{,}00243 (1 - 0) = 0{,}00243\\text{ nm} \\implies \\lambda' = 0{,}0500 + 0{,}00243 = \\mathbf{0{,}05243\\text{ nm}}$."
+        ]
+      },
+      {
+        id: "pg3_2", topic: 3,
+        q: "Sebuah elektron dipercepat dari keadaan diam melalui beda potensial $V = 100\\text{ Volt}$. Panjang gelombang de Broglie elektron tersebut adalah... ($\\lambda \\approx \\frac{1{,}226}{\\sqrt{V}}\\text{ nm}$)",
+        hint: "Gunakan $\\lambda = \\frac{h}{\\sqrt{2 m_e e V}} \\approx \\frac{1{,}226}{\\sqrt{V}}\\text{ nm}$.",
+        options: [
+          "$0{,}1226\\text{ nm}$ ($1{,}226\\text{ \\AA}$)",
+          "$1{,}226\\text{ nm}$ ($12{,}26\\text{ \\AA}$)",
+          "$0{,}01226\\text{ nm}$ ($0{,}1226\\text{ \\AA}$)",
+          "$12{,}26\\text{ nm}$ ($122{,}6\\text{ \\AA}$)"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $V = 100\\text{ V}$.",
+          "<strong>Penyelesaian:</strong> $\\lambda \\approx \\frac{1{,}226}{\\sqrt{100}}\\text{ nm} = \\frac{1{,}226}{10}\\text{ nm} = \\mathbf{0{,}1226\\text{ nm}}$ ($1{,}226\\text{ \\AA}$)."
+        ]
+      },
+      {
+        id: "pg3_3", topic: 3,
+        q: "Pada eksperimen celah ganda (<em>double slit experiment</em>) dengan elektron yang ditembakkan satu per satu menuju layar, pola interferensi terang-gelap tetap terbentuk. Implikasi fisis utama eksperimen ini adalah...",
+        hint: "Hubungkan deteksi titik partikel di layar dengan pola interferensi gelombang probabilitas.",
+        options: [
+          "Elektron memiliki sifat gelombang (dualisme gelombang-partikel) dan pola deteksi mengikuti distribusi probabilitas interferensi",
+          "Elektron saling bertabrakan di udara sehingga membelok membentuk pita terang dan gelap",
+          "Muatan elektron terbelah dua secara fisik saat melewati kedua celah",
+          "Lintasan elektron bersifat deterministik sempurna mengikuti mekanika Newton"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Prinsip & Implikasi:</strong> Elektron merambat sebagai gelombang berpanjang gelombang de Broglie $\\lambda = h/p$ yang berinterferensi melalui kedua celah, namun terdeteksi secara lokal sebagai partikel dengan rapat peluang mengikuti pola interferensi."
+        ]
+      },
+      {
+        id: "pg3_4", topic: 3,
+        q: "Jika ketidakpastian posisi sebuah elektron diperkecil hingga $\\Delta x = 1{,}0 \\times 10^{-10}\\text{ m}$, maka ketidakpastian momentum minimum $\\Delta p_x$ menurut Prinsip Ketidakpastian Heisenberg ($\\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}$) adalah... ($\\hbar \\approx 1{,}055 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$)",
+        hint: "$\\Delta p_{x,\\min} = \\frac{\\hbar}{2 \\Delta x}$.",
+        options: [
+          "$5{,}28 \\times 10^{-25}\\text{ kg}\\cdot\\text{m/s}$",
+          "$1{,}06 \\times 10^{-24}\\text{ kg}\\cdot\\text{m/s}$",
+          "$2{,}11 \\times 10^{-24}\\text{ kg}\\cdot\\text{m/s}$",
+          "$5{,}28 \\times 10^{-45}\\text{ kg}\\cdot\\text{m/s}$"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $\\Delta x = 1{,}0 \\times 10^{-10}\\text{ m}$, $\\hbar = 1{,}055 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$.",
+          "<strong>Penyelesaian:</strong> $\\Delta p_{x,\\min} = \\frac{\\hbar}{2 \\Delta x} = \\frac{1{,}055 \\times 10^{-34}}{2 \\times 1{,}0 \\times 10^{-10}} \\approx \\mathbf{5{,}28 \\times 10^{-25}\\text{ kg}\\cdot\\text{m/s}}$."
+        ]
+      },
+
+      // --- TOPIK 4: MODEL ATOM BOHR ---
+      {
+        id: "pg4_1", topic: 4,
+        q: "Panjang gelombang terpendek dalam deret Balmer atom hidrogen adalah $3650\\text{ \\AA}$ ($365\\text{ nm}$). Berdasarkan data ini, berapakah energi ionisasi atom hidrogen dari keadaan dasarnya ($n = 1$)?",
+        hint: "Batas deret Balmer adalah transisi $n = \\infty \\to n = 2$ dengan energi $E_{\\infty \\to 2} = \\frac{E_{\\text{ion}}}{2^2}$.",
+        options: [
+          "$13{,}6\\text{ eV}$",
+          "$3{,}40\\text{ eV}$",
+          "$10{,}2\\text{ eV}$",
+          "$1{,}51\\text{ eV}$"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $\\lambda_{\\min,\\text{Balmer}} = 3650\\text{ \\AA} = 365\\text{ nm}$ (transisi $n = \\infty \\to n = 2$).",
+          "<strong>Penyelesaian:</strong><br>1) $E_{\\infty \\to 2} = \\frac{1240}{365} \\approx 3{,}40\\text{ eV}$.<br>2) Karena $E_{\\infty \\to 2} = \\frac{E_{\\text{ion}}}{2^2} = \\frac{E_{\\text{ion}}}{4}$, maka $E_{\\text{ion}} = 4 \\times 3{,}40\\text{ eV} = \\mathbf{13{,}6\\text{ eV}}$."
+        ]
+      },
+      {
+        id: "pg4_2", topic: 4,
+        q: "Elektron-elektron berenergi $12{,}2\\text{ eV}$ ditembakkan ke atom-atom hidrogen dalam keadaan dasar ($E_1 = -13{,}6\\text{ eV}$, $E_2 = -3{,}40\\text{ eV}$, $E_3 = -1{,}51\\text{ eV}$, $E_4 = -0{,}85\\text{ eV}$). Panjang gelombang garis emisi yang dapat dipancarkan hidrogen adalah...",
+        hint: "Cek tingkat $n$ tertinggi yang dicapai ($\\Delta E_{1\\to 3} = 12{,}09\\text{ eV} \\le 12{,}2\\text{ eV}$), lalu hitung semua transisi turunnya.",
+        options: [
+          "$102{,}6\\text{ nm}$ ($3\\to 1$), $121{,}6\\text{ nm}$ ($2\\to 1$), dan $656{,}4\\text{ nm}$ ($3\\to 2$)",
+          "Hanya $102{,}6\\text{ nm}$ ($3\\to 1$) saja",
+          "$97{,}3\\text{ nm}$ ($4\\to 1$), $102{,}6\\text{ nm}$ ($3\\to 1$), dan $121{,}6\\text{ nm}$ ($2\\to 1$)",
+          "$656{,}4\\text{ nm}$ ($3\\to 2$) dan $486{,}1\\text{ nm}$ ($4\\to 2$)"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Analisis Eksitasi:</strong> $\\Delta E_{1\\to 3} = 12{,}09\\text{ eV} \\le 12{,}2\\text{ eV}$ (sedangkan $n=4$ butuh $12{,}75\\text{ eV}$), sehingga hidrogen tereksitasi sampai <strong>$n = 3$</strong>.",
+          "<strong>Tiga Garis Emisi:</strong><br>• $3 \\to 1$ ($12{,}09\\text{ eV}$): $\\mathbf{102{,}6\\text{ nm}}$<br>• $2 \\to 1$ ($10{,}20\\text{ eV}$): $\\mathbf{121{,}6\\text{ nm}}$<br>• $3 \\to 2$ ($1{,}89\\text{ eV}$): $\\mathbf{656{,}4\\text{ nm}}$"
+        ]
+      },
+      {
+        id: "pg4_3", topic: 4,
+        q: "Menurut teori atom Bohr, sekitar berapa banyak putaran yang dilakukan elektron pada keadaan eksitasi pertama ($n = 2$) atom hidrogen jika waktu hidupnya dalam kondisi tersebut adalah $\\tau = 10^{-8}\\text{ detik}$? ($f_2 \\approx 8{,}23 \\times 10^{14}\\text{ putaran/s}$)",
+        hint: "Banyak putaran $N = f_2 \\cdot \\tau$.",
+        options: [
+          "$\\approx 8{,}23 \\times 10^6\\text{ putaran}$",
+          "$\\approx 6{,}58 \\times 10^7\\text{ putaran}$",
+          "$\\approx 8{,}23 \\times 10^{14}\\text{ putaran}$",
+          "$\\approx 1{,}21 \\times 10^5\\text{ putaran}$"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $n = 2$, $\\tau = 10^{-8}\\text{ s}$, $f_2 = \\frac{v_2}{2\\pi r_2} \\approx 8{,}23 \\times 10^{14}\\text{ putaran/s}$.",
+          "<strong>Penyelesaian:</strong> $N = f_2 \\cdot \\tau = (8{,}23 \\times 10^{14})(10^{-8}) \\approx \\mathbf{8{,}23 \\times 10^6\\text{ putaran}}$."
+        ]
+      },
+      {
+        id: "pg4_4", topic: 4,
+        q: "Transisi elektron atom hidrogen dari kulit $n = 4$ menuju kulit $n = 2$ menghasilkan garis spektrum cahaya tampak biru-kehijauan ($H_\\beta$) yang termasuk dalam...",
+        hint: "Transisi menuju $n_f = 2$ adalah deret Balmer.",
+        options: [
+          "Deret Balmer ($\\lambda \\approx 486{,}1\\text{ nm}$)",
+          "Deret Lyman ($\\lambda \\approx 97{,}3\\text{ nm}$)",
+          "Deret Paschen ($\\lambda \\approx 1875\\text{ nm}$)",
+          "Deret Brackett (inframerah jauh)"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Penyelesaian:</strong> $n_i = 4 \\to n_f = 2$ termasuk <strong>Deret Balmer</strong> dengan $\\Delta E = -0{,}85 - (-3{,}40) = 2{,}55\\text{ eV} \\implies \\lambda = \\frac{1240}{2{,}55} \\approx \\mathbf{486{,}1\\text{ nm}}$."
+        ]
+      },
+
+      // --- TOPIK 5: ATOM HIDROGEN KUANTUM & ZEEMAN ---
+      {
+        id: "pg5_1", topic: 5,
+        q: "Elektron pada atom hidrogen berada pada keadaan $3d$ ($n = 3, l = 2$). Berapakah besar momentum sudut orbital $|\\vec{L}|$ dan nilai komponen $L_z$ yang diizinkan?",
+        hint: "$|\\vec{L}| = \\sqrt{l(l+1)}\\,\\hbar$ dan $L_z = m_l\\hbar$ dengan $m_l = -l, \\dots, 0, \\dots, +l$.",
+        options: [
+          "$|\\vec{L}| = \\sqrt{6}\\,\\hbar$ dan $L_z \\in \\{-2\\hbar, -\\hbar, 0, +\\hbar, +2\\hbar\\}$",
+          "$|\\vec{L}| = 2\\,\\hbar$ dan $L_z \\in \\{-2\\hbar, -\\hbar, 0, +\\hbar, +2\\hbar\\}$",
+          "$|\\vec{L}| = \\sqrt{12}\\,\\hbar$ dan $L_z \\in \\{-3\\hbar, -2\\hbar, -\\hbar, 0, +\\hbar, +2\\hbar, +3\\hbar\\}$",
+          "$|\\vec{L}| = \\sqrt{2}\\,\\hbar$ dan $L_z \\in \\{-\\hbar, 0, +\\hbar\\}$"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> Keadaan $3d \\implies n = 3, l = 2$.",
+          "<strong>Penyelesaian:</strong> $|\\vec{L}| = \\sqrt{2(2+1)}\\,\\hbar = \\mathbf{\\sqrt{6}\\,\\hbar}$, dan $m_l \\in \\{-2, -1, 0, +1, +2\\}$ sehingga $\\mathbf{L_z \\in \\{-2\\hbar, -\\hbar, 0, +\\hbar, +2\\hbar\\}}$."
+        ]
+      },
+      {
+        id: "pg5_2", topic: 5,
+        q: "Berdasarkan aturan seleksi transisi dipol listrik pada atom hidrogen ($\\Delta l = \\pm 1$ dan $\\Delta m_l = 0, \\pm 1$), manakah transisi berikut yang DIIZINKAN (<em>allowed transition</em>)?",
+        hint: "Periksa $\\Delta l = l_{\\text{akhir}} - l_{\\text{awal}}$.",
+        options: [
+          "$3d$ ($n=3, l=2$) $\\to 2p$ ($n=2, l=1$)",
+          "$3s$ ($n=3, l=0$) $\\to 2s$ ($n=2, l=0$)",
+          "$3d$ ($n=3, l=2$) $\\to 1s$ ($n=1, l=0$)",
+          "$3p$ ($n=3, l=1$) $\\to 2p$ ($n=2, l=1$)"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Aturan Seleksi:</strong> $\\Delta l = \\pm 1$. Pada transisi $3d$ ($l=2$) $\\to 2p$ ($l=1$), $\\Delta l = 1 - 2 = \\mathbf{-1}$ (<strong>DIIZINKAN</strong>)."
+        ]
+      },
+      {
+        id: "pg5_3", topic: 5,
+        q: "Atom hidrogen pada keadaan $2p$ ($n = 2, l = 1$) ditempatkan dalam medan magnet luar seragam $B_0 = 2{,}0\\text{ T}$. Menjadi berapa sub-tingkat energi keadaan $2p$ terbelah dan berapa selisih energi antar sub-tingkat berdekatan? ($\\mu_B \\approx 5{,}788 \\times 10^{-5}\\text{ eV/T}$)",
+        hint: "Jumlah sub-tingkat $= 2l + 1$, selisih energi Zeeman $\\Delta E = \\mu_B B_0$.",
+        options: [
+          "$3$ sub-tingkat ($m_l = -1, 0, +1$) dengan selisih energi $\\Delta E \\approx 1{,}158 \\times 10^{-4}\\text{ eV}$",
+          "$2$ sub-tingkat ($m_l = -1, +1$) dengan selisih energi $\\Delta E \\approx 2{,}315 \\times 10^{-4}\\text{ eV}$",
+          "$5$ sub-tingkat dengan selisih energi $\\Delta E \\approx 5{,}788 \\times 10^{-5}\\text{ eV}$",
+          "Tidak terjadi pembelahan energi"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Penyelesaian:</strong> Untuk $l = 1$ terdapat $2(1)+1 = \\mathbf{3\\text{ sub-tingkat}}$ ($m_l = -1, 0, +1$) dengan selisih antar level berdekatan $\\Delta E = \\mu_B B_0 = (5{,}788 \\times 10^{-5})(2{,}0) = \\mathbf{1{,}158 \\times 10^{-4}\\text{ eV}}$."
+        ]
+      },
+      {
+        id: "pg5_4", topic: 5,
+        q: "Pada atom hidrogen keadaan dasar $1s$ ($n = 1, l = 0$), rapat peluang radial $P(r) = r^2 |R_{10}(r)|^2$ di pusat inti ($r = 0$) bernilai nol, meskipun $R_{10}(0)$ maksimum. Penyebabnya adalah...",
+        hint: "Ingat elemen volume kulit bola $dV = 4\\pi r^2\\,dr$.",
+        options: [
+          "Faktor luas kulit bola $4\\pi r^2$ menyusut menuju nol saat $r \\to 0$",
+          "Gaya Coulomb berubah menjadi gaya tolak di inti",
+          "Bilangan kuantum spin $m_s$ bernilai nol di $r = 0$",
+          "Fungsi harmonik bola $Y_{00}$ bernilai nol di pusat koordinat"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Analisis Fisis:</strong> Peluang radial adalah $P(r)\\,dr = r^2 |R_{nl}(r)|^2\\,dr$. Karena faktor geometri kulit bola $4\\pi r^2 \\to 0$ saat $r \\to 0$, maka $\\mathbf{P(0) = 0}$."
+        ]
+      },
+
+      // --- TOPIK 6: LIGHT, LASER & FOTONIK ---
+      {
+        id: "pg6_1", topic: 6,
+        q: "Dua syarat fundamental agar terjadi penguatan cahaya koheren dalam sistem laser (<em>Light Amplification by Stimulated Emission of Radiation</em>) adalah...",
+        hint: "Pikirkan kondisi populasi tingkat energi eksitasi vs dasar serta proses emisi yang dipicu foton datang.",
+        options: [
+          "Inversi populasi (<em>population inversion</em>) melalui <em>pumping</em> dan emisi terstimulasi (<em>stimulated emission</em>) dalam resonator optik",
+          "Emisi spontan acak dan absorpsi penuh tanpa cermin resonator",
+          "Hamburan Compton berulang pada kristal rubi",
+          "Pendinginan medium hingga $0\\text{ K}$ agar seluruh elektron berada di tingkat dasar"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Prinsip Laser:</strong> Membutuhkan <strong>population inversion</strong> (agar emisi lebih dominan dari absorpsi) dan <strong>stimulated emission</strong> (menghasilkan foton koheren dengan frekuensi, fase, dan arah identik)."
+        ]
+      },
+      {
+        id: "pg6_2", topic: 6,
+        q: "Perbedaan utama mekanisme pemanduan cahaya pada <em>air-core Photonic Crystal Fiber</em> (PCF) dibandingkan serat optik silika konvensional adalah...",
+        hint: "Serat konvensional memakai TIR ($n_1 > n_2$), sedangkan air-core PCF menggunakan susunan lubang udara periodik.",
+        options: [
+          "<em>Air-core</em> PCF memandu cahaya di inti udara melalui efek <em>photonic bandgap</em>, sedangkan serat konvensional memakai <em>Total Internal Reflection</em> (TIR) dengan $n_{\\text{inti}} > n_{\\text{selubung}}$",
+          "<em>Air-core</em> PCF menggunakan inti tembaga padat, sedangkan serat konvensional menggunakan inti udara",
+          "Serat konvensional memakai efek Zeeman, sedangkan PCF memakai efek fotolistrik",
+          "Keduanya hanya dapat memandu cahaya pada satu panjang gelombang tunggal"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Perbandingan Serat Optik:</strong> Serat konvensional memandu cahaya lewat <em>Total Internal Reflection</em> ($n_1 > n_2$), sedangkan <strong>air-core PCF</strong> mengurung cahaya di inti udara berindeks bias rendah melalui efek <strong>photonic bandgap</strong>."
+        ]
+      },
+      {
+        id: "pg6_3", topic: 6,
+        q: "Pelebaran spektrum pulsa laser menjadi spektrum kontinu sangat lebar (<em>Supercontinuum Generation</em>) dalam <em>Photonic Crystal Fiber</em> dipicu oleh kombinasi tiga efek optik non-linier, yaitu...",
+        hint: "Raman red shift, pencampuran empat gelombang (FWM), dan modulasi fase sendiri (SPM).",
+        options: [
+          "<em>Raman red shift</em>, <em>Four-Wave Mixing</em> (FWM), dan <em>Self-Phase Modulation</em> (SPM)",
+          "Efek Zeeman, Efek Compton, dan Emisi Termionik",
+          "Hukum Stefan-Boltzmann, Pergeseran Wien, dan Difraksi Bragg",
+          "Anihilasi pasangan, Peluruhan beta, dan Hamburan Rutherford"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Mekanisme Supercontinuum:</strong> Kombinasi efek non-linier <strong>Raman red shift</strong>, <strong>Four-Wave Mixing (FWM)</strong>, dan <strong>Self-Phase Modulation (SPM)</strong> pada PCF menghasilkan spektrum kontinu lebar (dipakai misalnya pada pencitraan OCT)."
+        ]
+      },
+      {
+        id: "pg6_4", topic: 6,
+        q: "Laser rubi pertama yang dioperasikan oleh Theodore Maiman (1960) memancarkan cahaya merah pada panjang gelombang $\\lambda = 694{,}3\\text{ nm}$. Energi satu foton laser tersebut dalam satuan $\\text{eV}$ adalah... ($hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$)",
+        hint: "Gunakan $E = \\frac{hc}{\\lambda}$.",
+        options: [
+          "$\\approx 1{,}79\\text{ eV}$",
+          "$\\approx 2{,}57\\text{ eV}$",
+          "$\\approx 3{,}40\\text{ eV}$",
+          "$\\approx 0{,}80\\text{ eV}$"
+        ],
+        correct: 0,
+        steps: [
+          "<strong>Diketahui:</strong> $\\lambda = 694{,}3\\text{ nm}$, $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$.",
+          "<strong>Penyelesaian:</strong> $E = \\frac{1240}{694{,}3} \\approx \\mathbf{1{,}79\\text{ eV}}$ ($\\approx 2{,}86 \\times 10^{-19}\\text{ J}$)."
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 3. DATA: PART B — ESSAYS (STRICTLY PERSAMAAN SCHRÖDINGER CASE 1 & 2)
+    // -------------------------------------------------------------------------
+    const ESSAY_PROBLEMS = [
+      {
+        id: "es_1",
+        shortLabel: "Esai 1: Case 1 (Energi & Emisi)",
+        tag: "CASE 1 • SUMUR POTENSIAL TAK HINGGA",
+        title: "Tingkat Energi & Transisi Foton pada Sumur Potensial 1D (Case 1)",
+        prompt: "Sebuah elektron terperangkap dalam sumur potensial satu dimensi berdinding tak hingga (<strong>Case 1</strong>: $V(x) = 0$ untuk $0 < x < L$, dan $V(x) = \\infty$ di luar sumur) dengan lebar $L = 0{,}20\\text{ nm}$.<br><br><strong>a.</strong> Tuliskan Persamaan Schrödinger Bebas Waktu (PSBW) di dalam sumur serta fungsi gelombang ternormalisasi $\\psi_n(x)$ setelah menerapkan syarat batas.<br><strong>b.</strong> Hitung energi keadaan dasar $E_1$ (dalam $\\text{eV}$), selisih energi $\\Delta E = E_3 - E_1$ (dalam $\\text{eV}$), serta panjang gelombang foton $\\lambda$ (dalam $\\text{nm}$) yang dipancarkan saat transisi $n = 3 \\to n = 1$!",
+        numChecks: [
+          { id: "c_e1", label: "Energi Dasar $E_1$ (eV)", expected: 9.40, unit: "eV" },
+          { id: "c_de", label: "Selisih Energi $\\Delta E$ (eV)", expected: 75.2, unit: "eV" },
+          { id: "c_lam", label: "Panjang Gelombang $\\lambda$ (nm)", expected: 16.5, unit: "nm" }
+        ],
+        solutionHtml: `
+          <p><strong>Diketahui:</strong><br>
+          • Lebar sumur: $L = 0{,}20\\text{ nm} = 2{,}0 \\times 10^{-10}\\text{ m}$<br>
+          • Tingkat awal $n_i = 3$, tingkat akhir $n_f = 1$<br>
+          • $h = 6{,}626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$, $m_e = 9{,}109 \\times 10^{-31}\\text{ kg}$, $c = 3{,}00 \\times 10^8\\text{ m/s}$, $1\\text{ eV} = 1{,}602 \\times 10^{-19}\\text{ J}$</p>
+          <p><strong>Ditanya:</strong><br>
+          a. PSBW dan fungsi gelombang ternormalisasi $\\psi_n(x)$<br>
+          b. $E_1$ ($\\text{eV}$), $\\Delta E = E_3 - E_1$ ($\\text{eV}$), dan $\\lambda$ ($\\text{nm}$)</p>
+          <p><strong>Penyelesaian:</strong><br>
+          <strong>a.</strong> Di dalam sumur ($0 < x < L$, $V(x) = 0$):
+          $$-\\frac{\\hbar^2}{2m_e}\\frac{d^2\\psi}{dx^2} = E\\psi \\implies \\frac{d^2\\psi}{dx^2} + k^2\\psi = 0, \\qquad k = \\frac{\\sqrt{2m_e E}}{\\hbar}$$
+          Syarat batas $\\psi(0) = 0$ dan $\\psi(L) = 0$ menghasilkan $k_n = \\frac{n\\pi}{L}$ ($n = 1, 2, 3, \\dots$). Setelah normalisasi $\\int_0^L |\\psi_n(x)|^2\\,dx = 1$:
+          $$\\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)$$
+          <strong>b.</strong> Energi eigen $E_n = \\frac{n^2 h^2}{8 m_e L^2}$:
+          $$E_1 = \\frac{(6{,}626 \\times 10^{-34})^2}{8(9{,}109 \\times 10^{-31})(2{,}0 \\times 10^{-10})^2} = 1{,}506 \\times 10^{-18}\\text{ J} \\approx \\mathbf{9{,}40\\text{ eV}}$$
+          Karena $E_3 = 3^2 E_1 = 9 E_1$, maka:
+          $$\\Delta E = E_3 - E_1 = 8 E_1 = 8(9{,}40\\text{ eV}) = \\mathbf{75{,}2\\text{ eV}}$$
+          Panjang gelombang foton:
+          $$\\lambda = \\frac{hc}{\\Delta E} = \\frac{1240\\text{ eV}\\cdot\\text{nm}}{75{,}2\\text{ eV}} \\approx \\mathbf{16{,}5\\text{ nm}}$$</p>
+        `,
+        rubric: [
+          "Menuliskan PSBW 1D untuk daerah $V(x) = 0$",
+          "Menerapkan syarat batas $\\psi(0) = 0$ dan $\\psi(L) = 0$ hingga memperoleh $\\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)$",
+          "Menghitung $E_1 \\approx 9{,}40\\text{ eV}$ dengan satuan yang benar",
+          "Menghitung $\\Delta E = 8 E_1 \\approx 75{,}2\\text{ eV}$ dan $\\lambda \\approx 16{,}5\\text{ nm}$"
+        ]
+      },
+      {
+        id: "es_2",
+        shortLabel: "Esai 2: Case 1 (Peluang & Nodes)",
+        tag: "CASE 1 • RAPAT PELUANG & SIMPUL",
+        title: "Distribusi Peluang Spasial & Titik Simpul pada Sumur Tak Hingga (Case 1)",
+        prompt: "Suatu partikel bermassa $m$ berada dalam sumur potensial satu dimensi tak hingga ($0 < x < L$) pada keadaan eksitasi pertama ($n = 2$) dengan fungsi gelombang $\\psi_2(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{2\\pi x}{L}\\right)$.<br><br><strong>a.</strong> Tentukan posisi titik-titik simpul (<em>nodes</em>) di mana rapat peluang $|\\psi_2(x)|^2$ bernilai nol, serta posisi $x$ di mana peluang menemukan partikel paling besar!<br><strong>b.</strong> Hitunglah secara analitis (integral) peluang menemukan partikel pada interval $0 \\le x \\le \\frac{L}{4}$ (dalam persen)!",
+        numChecks: [
+          { id: "c_prob", label: "Peluang pada $0 \\le x \\le L/4$ (%)", expected: 25.0, unit: "%" }
+        ],
+        solutionHtml: `
+          <p><strong>Diketahui:</strong><br>
+          • Keadaan $n = 2$ pada sumur potensial $0 < x < L$<br>
+          • Fungsi gelombang: $\\psi_2(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{2\\pi x}{L}\\right)$</p>
+          <p><strong>Ditanya:</strong><br>
+          a. Posisi titik simpul ($|\\psi_2(x)|^2 = 0$) dan posisi maksimum peluang<br>
+          b. Peluang $P\\left(0 \\le x \\le \\frac{L}{4}\\right)$</p>
+          <p><strong>Penyelesaian:</strong><br>
+          <strong>a.</strong> Rapat peluang $|\\psi_2(x)|^2 = \\frac{2}{L}\\sin^2\\left(\\frac{2\\pi x}{L}\\right)$:<br>
+          • <strong>Titik simpul (<em>nodes</em>):</strong> $\\sin\\left(\\frac{2\\pi x}{L}\\right) = 0 \\implies \\frac{2\\pi x}{L} = 0, \\pi, 2\\pi \\implies \\mathbf{x = 0,\\; x = \\frac{L}{2}\\text{ (simpul interior)},\\text{ dan } x = L}$.<br>
+          • <strong>Peluang maksimum:</strong> $\\sin^2\\left(\\frac{2\\pi x}{L}\\right) = 1 \\implies \\frac{2\\pi x}{L} = \\frac{\\pi}{2}, \\frac{3\\pi}{2} \\implies \\mathbf{x = \\frac{L}{4}\\text{ dan } x = \\frac{3L}{4}}$.</p>
+          <p><strong>b.</strong> Integral peluang pada $0 \\le x \\le \\frac{L}{4}$:
+          $$P = \\int_0^{L/4} \\frac{2}{L}\\sin^2\\left(\\frac{2\\pi x}{L}\\right)dx = \\frac{2}{L}\\int_0^{L/4} \\frac{1}{2}\\left[1 - \\cos\\left(\\frac{4\\pi x}{L}\\right)\\right]dx$$
+          $$P = \\frac{1}{L}\\left[x - \\frac{L}{4\\pi}\\sin\\left(\\frac{4\\pi x}{L}\\right)\\right]_0^{L/4} = \\frac{1}{L}\\left[\\frac{L}{4} - \\frac{L}{4\\pi}(\\sin\\pi - \\sin 0)\\right] = \\mathbf{\\frac{1}{4} = 25{,}0\\%}$$</p>
+        `,
+        rubric: [
+          "Menentukan simpul interior di $x = L/2$ (serta dinding $x = 0$ dan $x = L$)",
+          "Menentukan puncak rapat peluang di $x = L/4$ dan $x = 3L/4$",
+          "Menggunakan identitas trigonometri $\\sin^2\\theta = \\frac{1}{2}(1 - \\cos 2\\theta)$ untuk menyelesaikan integral",
+          "Memperoleh hasil akhir $P = 1/4$ atau $25\\%$"
+        ]
+      },
+      {
+        id: "es_3",
+        shortLabel: "Esai 3: Case 2a (Tangga E > V₀)",
+        tag: "CASE 2A • POTENSIAL TANGGA (E > V₀)",
+        title: "Refleksi & Transmisi Kuantum pada Potensial Tangga dengan E > V₀ (Case 2a)",
+        prompt: "Berkas elektron dengan energi kinetik $E = 25\\text{ eV}$ bergerak dari daerah $x < 0$ ($V = 0$) menuju potensial tangga (<strong>Case 2</strong>) setinggi $V_0 = 16\\text{ eV}$ di daerah $x \\ge 0$.<br><br><strong>a.</strong> Tuliskan solusi umum fungsi gelombang $\\psi_I(x)$ ($x < 0$) dan $\\psi_{II}(x)$ ($x \\ge 0$) beserta syarat kontinuitas di $x = 0$.<br><strong>b.</strong> Hitung perbandingan bilangan gelombang $\\frac{k_2}{k_1}$, koefisien refleksi $R$ (dalam $\\%$), dan koefisien transmisi $T$ (dalam $\\%$), lalu buktikan $R + T = 1$!",
+        numChecks: [
+          { id: "c_kratio", label: "Perbandingan $k_2 / k_1$", expected: 0.60, unit: "" },
+          { id: "c_refl", label: "Koefisien Refleksi $R$ (%)", expected: 6.25, unit: "%" },
+          { id: "c_trans", label: "Koefisien Transmisi $T$ (%)", expected: 93.75, unit: "%" }
+        ],
+        solutionHtml: `
+          <p><strong>Diketahui:</strong><br>
+          • Energi elektron $E = 25\\text{ eV}$, tinggi potensial tangga $V_0 = 16\\text{ eV}$ ($E > V_0$)</p>
+          <p><strong>Ditanya:</strong><br>
+          a. Solusi $\\psi_I(x)$, $\\psi_{II}(x)$ dan syarat batas di $x = 0$<br>
+          b. Rasio $\\frac{k_2}{k_1}$, koefisien refleksi $R$, koefisien transmisi $T$, dan bukti $R + T = 1$</p>
+          <p><strong>Penyelesaian:</strong><br>
+          <strong>a.</strong><br>
+          • Daerah I ($x < 0$): $\\psi_I(x) = A e^{i k_1 x} + B e^{-i k_1 x}$, dengan $k_1 = \\frac{\\sqrt{2m_e E}}{\\hbar}$.<br>
+          • Daerah II ($x \\ge 0$): $\\psi_{II}(x) = C e^{i k_2 x}$, dengan $k_2 = \\frac{\\sqrt{2m_e(E - V_0)}}{\\hbar}$.<br>
+          • Syarat kontinuitas di $x = 0$: $\\psi_I(0) = \\psi_{II}(0) \\implies A + B = C$, dan $\\psi'_I(0) = \\psi'_{II}(0) \\implies i k_1(A - B) = i k_2 C$.</p>
+          <p><strong>b.</strong>
+          $$\\frac{k_2}{k_1} = \\sqrt{\\frac{E - V_0}{E}} = \\sqrt{\\frac{25 - 16}{25}} = \\sqrt{\\frac{9}{25}} = \\frac{3}{5} = \\mathbf{0{,}60}$$
+          $$R = \\left(\\frac{k_1 - k_2}{k_1 + k_2}\\right)^2 = \\left(\\frac{1 - 0{,}60}{1 + 0{,}60}\\right)^2 = \\left(\\frac{0{,}40}{1{,}60}\\right)^2 = \\frac{1}{16} = \\mathbf{0{,}0625\\; (6{,}25\\%)}$$
+          $$T = \\frac{4 k_1 k_2}{(k_1 + k_2)^2} = \\frac{4(0{,}60)}{(1{,}60)^2} = \\frac{2{,}40}{2{,}56} = \\frac{15}{16} = \\mathbf{0{,}9375\\; (93{,}75\\%)}$$
+          Pembuktian: $R + T = \\frac{1}{16} + \\frac{15}{16} = \\mathbf{1\\; (100\\%)}$.</p>
+        `,
+        rubric: [
+          "Menuliskan superposisi gelombang datang & pantul di Daerah I serta gelombang transmisi di Daerah II",
+          "Mencantumkan syarat kontinuitas $\\psi_I(0) = \\psi_{II}(0)$ dan $\\psi'_I(0) = \\psi'_{II}(0)$",
+          "Menghitung rasio $k_2/k_1 = 0{,}60$",
+          "Menghitung $R = 6{,}25\\%$, $T = 93{,}75\\%$, serta memverifikasi $R + T = 1$"
+        ]
+      },
+      {
+        id: "es_4",
+        shortLabel: "Esai 4: Case 2b (Tangga E < V₀)",
+        tag: "CASE 2B • POTENSIAL TANGGA (E < V₀)",
+        title: "Peluruhan Eksponensial & Jarak Penetrasi pada Potensial Tangga E < V₀ (Case 2b)",
+        prompt: "Berkas elektron dengan energi kinetik $E = 4{,}0\\text{ eV}$ bergerak dari daerah bebas potensial ($x < 0$, $V = 0$) menuju potensial tangga (<strong>Case 2</strong>) setinggi $V_0 = 9{,}0\\text{ eV}$ untuk $x \\ge 0$.<br><br><strong>a.</strong> Tuliskan bentuk solusi fungsi gelombang di Daerah II ($x \\ge 0$) yang memenuhi syarat fisis dan jelaskan mengapa suku eksponensial positif harus dibuang!<br><strong>b.</strong> Hitung koefisien peluruhan spasial $\\kappa$ (dalam $10^{10}\\text{ m}^{-1}$) serta jarak penetrasi $\\delta = \\frac{1}{\\kappa}$ (dalam $\\text{nm}$) di mana amplitudo fungsi gelombang turun menjadi $\\frac{1}{e}$ dari nilainya di $x = 0$!",
+        numChecks: [
+          { id: "c_kappa", label: "Koefisien Peluruhan $\\kappa$ ($\\times 10^{10}\\text{ m}^{-1}$)", expected: 1.15, unit: "×10¹⁰ m⁻¹" },
+          { id: "c_delta", label: "Jarak Penetrasi $\\delta = 1/\\kappa$ (nm)", expected: 0.0873, unit: "nm" }
+        ],
+        solutionHtml: `
+          <p><strong>Diketahui:</strong><br>
+          • $E = 4{,}0\\text{ eV}$, $V_0 = 9{,}0\\text{ eV} \\implies V_0 - E = 5{,}0\\text{ eV} = 5{,}0 \\times 1{,}602 \\times 10^{-19}\\text{ J} = 8{,}01 \\times 10^{-19}\\text{ J}$<br>
+          • $\\hbar = 1{,}055 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$, $m_e = 9{,}109 \\times 10^{-31}\\text{ kg}$</p>
+          <p><strong>Ditanya:</strong><br>
+          a. Bentuk solusi $\\psi_{II}(x)$ untuk $x \\ge 0$ dan alasan fisisnya<br>
+          b. Koefisien peluruhan $\\kappa$ dan jarak penetrasi $\\delta = \\frac{1}{\\kappa}$</p>
+          <p><strong>Penyelesaian:</strong><br>
+          <strong>a.</strong> Pada Daerah II ($x \\ge 0$, $E < V_0$), PSBW menjadi $\\frac{d^2\\psi_{II}}{dx^2} = \\kappa^2\\psi_{II}$ dengan solusi umum:
+          $$\\psi_{II}(x) = C e^{-\\kappa x} + D e^{+\\kappa x}$$
+          Agar fungsi gelombang memenuhi syarat batas <strong>berhingga (<em>normalizable</em>) saat $x \\to +\\infty$</strong>, suku $D e^{+\\kappa x}$ yang membesar tak hingga harus dibuang ($D = 0$), sehingga:
+          $$\\psi_{II}(x) = C e^{-\\kappa x}$$
+          <strong>b.</strong> Koefisien peluruhan spasial dan jarak penetrasi:
+          $$\\kappa = \\frac{\\sqrt{2 m_e (V_0 - E)}}{\\hbar} = \\frac{\\sqrt{2(9{,}109 \\times 10^{-31})(8{,}01 \\times 10^{-19})}}{1{,}055 \\times 10^{-34}} = \\frac{1{,}208 \\times 10^{-24}}{1{,}055 \\times 10^{-34}} \\approx \\mathbf{1{,}15 \\times 10^{10}\\text{ m}^{-1}}$$
+          $$\\delta = \\frac{1}{\\kappa} = \\frac{1}{1{,}15 \\times 10^{10}\\text{ m}^{-1}} \\approx 8{,}73 \\times 10^{-11}\\text{ m} = \\mathbf{0{,}0873\\text{ nm}}$$</p>
+        `,
+        rubric: [
+          "Menuliskan solusi peluruhan $\\psi_{II}(x) = C e^{-\\kappa x}$ dan menjelaskan syarat fisis $\\psi(x)$ berhingga saat $x \\to \\infty$",
+          "Mengonversi $V_0 - E = 5{,}0\\text{ eV}$ ke satuan Joule ($8{,}01 \\times 10^{-19}\\text{ J}$)",
+          "Menghitung koefisien peluruhan $\\kappa \\approx 1{,}15 \\times 10^{10}\\text{ m}^{-1}$",
+          "Menghitung jarak penetrasi $\\delta = 1/\\kappa \\approx 0{,}0873\\text{ nm}$"
+        ]
+      },
+      {
+        id: "es_5",
+        shortLabel: "Esai 5: Tunneling vs Klasik",
+        tag: "CASE 2 • ANALISIS KONSEPTUAL DOSEN",
+        title: "Perbandingan Penetrasi Kuantum & Efek Terowongan (Tunneling) dengan Mekanika Klasik",
+        prompt: "Perilaku partikel kuantum pada potensial tangga maupun penghalang potensial (<em>potential barrier</em>) berlebar $L$ dengan energi partikel lebih kecil dari tinggi penghalang ($E < V_0$) menunjukkan fenomena penetrasi dan efek terowongan (<em>quantum tunneling</em>).<br><br>Jelaskan secara runtut:<br><strong>a.</strong> Prinsip fisis terjadinya penetrasi & <em>tunneling</em> berdasarkan solusi Persamaan Schrödinger Bebas Waktu (PSBW) dan syarat kontinuitas fungsi gelombang!<br><strong>b.</strong> Perbedaan mendasar dengan prediksi mekanika klasik serta faktor-faktor fisis yang memperbesar peluang transmisi <em>tunneling</em>!",
+        numChecks: [],
+        solutionHtml: `
+          <p><strong>Penyelesaian Uraian Konseptual:</strong></p>
+          <p><strong>a. Prinsip Fisis Berdasarkan PSBW:</strong><br>
+          1) Pada daerah penghalang dengan $E < V_0$, PSBW berbentuk $\\frac{d^2\\psi}{dx^2} = \\kappa^2\\psi$ dengan $\\kappa = \\frac{\\sqrt{2m(V_0 - E)}}{\\hbar} > 0$, menghasilkan solusi peluruhan eksponensial $\\psi(x) = C e^{-\\kappa x} + D e^{+\\kappa x}$.<br>
+          2) Syarat kontinuitas <strong>$\\psi(x)$</strong> dan turunan pertamanya <strong>$\\frac{d\\psi}{dx}$</strong> di batas potensial mengharuskan amplitudo di dalam penghalang bernilai tidak nol ($C \\ne 0$). Akibatnya, rapat peluang $|\\psi(x)|^2 \\ne 0$ di dalam daerah terlarang klasik.<br>
+          3) Apabila penghalang memiliki lebar berhingga $L$, gelombang yang meluruh eksponensial belum mencapai nol di sisi keluar ($x = L$) sehingga tersambung kembali menjadi gelombang berjalan beramplitudo kecil (<strong>quantum tunneling</strong>).</p>
+          <p><strong>b. Perbedaan dengan Mekanika Klasik & Faktor Peluang Tunneling:</strong><br>
+          • <strong>Mekanika Klasik:</strong> Energi total $E = K + V_0$ mengharuskan energi kinetik $K = E - V_0 < 0$ di dalam penghalang. Karena $K$ tidak mungkin negatif secara klasik, partikel dipantulkan $100\\%$ di batas $x = 0$ dan peluang menembus penghalang adalah $0$.<br>
+          • <strong>Faktor Peluang Tunneling ($T \\approx e^{-2\\kappa L}$):</strong> Peluang transmisi meningkat secara eksponensial apabila <strong>(1) lebar penghalang $L$ dipersempit</strong>, <strong>(2) selisih energi $(V_0 - E)$ diperkecil</strong>, atau <strong>(3) massa partikel $m$ lebih kecil</strong> (misalnya elektron jauh lebih mudah mengalami <em>tunneling</em> dibanding proton).</p>
+        `,
+        rubric: [
+          "Menjelaskan solusi peluruhan eksponensial $e^{-\\kappa x}$ pada daerah $E < V_0$",
+          "Menyebutkan peran syarat kontinuitas $\\psi(x)$ dan $d\\psi/dx$ pada batas penghalang",
+          "Membandingkan dengan energi kinetik negatif / pemantulan total dalam mekanika klasik",
+          "Menyebutkan 3 faktor yang memengaruhi peluang tunneling: lebar $L$, tinggi $(V_0 - E)$, dan massa $m$"
+        ]
+      },
+      {
+        id: "es_6",
+        shortLabel: "Esai 6: Separasi Variabel & Operator",
+        tag: "FONDASI PERSAMAAN SCHRÖDINGER",
+        title: "Turunan Detail Separasi Variabel PSBW & Pembuktian Nilai Eigen Momentum-Energi",
+        prompt: "<strong>a.</strong> Tuliskan Persamaan Schrödinger Bergantung Waktu 1D untuk potensial bebas waktu $V(x)$, kemudian lakukan proses <strong>separasi variabel</strong> secara detail dengan memisalkan $\\Psi(x,t) = \\psi(x)T(t)$ hingga memperoleh solusi fungsi waktu $T(t)$ dan Persamaan Schrödinger Bebas Waktu (PSBW)!<br><strong>b.</strong> Tunjukkan secara matematis bahwa fungsi gelombang partikel bebas $\\varphi(x) = A e^{ikx}$ adalah fungsi eigen dari operator momentum $\\hat{p}_x = -i\\hbar\\frac{d}{dx}$, lalu substitusikan ke PSBW 1D ($V = 0$) untuk memperoleh nilai eigen energinya!",
+        numChecks: [],
+        solutionHtml: `
+          <p><strong>Penyelesaian:</strong></p>
+          <p><strong>a. Turunan Detail Separasi Variabel:</strong><br>
+          1) Persamaan Schrödinger bergantung waktu 1D:
+          $$-\\frac{\\hbar^2}{2m}\\frac{\\partial^2 \\Psi(x,t)}{\\partial x^2} + V(x)\\Psi(x,t) = i\\hbar\\frac{\\partial \\Psi(x,t)}{\\partial t}$$
+          2) Substitusikan bentuk terpisah $\\Psi(x,t) = \\psi(x)T(t)$ sehingga $\\frac{\\partial^2\\Psi}{\\partial x^2} = T(t)\\frac{d^2\\psi}{dx^2}$ dan $\\frac{\\partial\\Psi}{\\partial t} = \\psi(x)\\frac{dT}{dt}$:
+          $$-\\frac{\\hbar^2}{2m}T(t)\\frac{d^2\\psi(x)}{dx^2} + V(x)\\psi(x)T(t) = i\\hbar\\psi(x)\\frac{dT(t)}{dt}$$
+          3) Bagi kedua ruas dengan $\\psi(x)T(t)$:
+          $$-\\frac{\\hbar^2}{2m}\\frac{1}{\\psi(x)}\\frac{d^2\\psi(x)}{dx^2} + V(x) = i\\hbar\\frac{1}{T(t)}\\frac{dT(t)}{dt}$$
+          4) Karena ruas kiri hanya bergantung pada $x$ dan ruas kanan hanya bergantung pada $t$, keduanya harus sama dengan konstanta separasi $E$:<br>
+          • <strong>Bagian Waktu:</strong> $i\\hbar\\frac{1}{T}\\frac{dT}{dt} = E \\implies \\frac{dT}{T} = -\\frac{iE}{\\hbar}dt \\implies \\mathbf{T(t) = e^{-iEt/\\hbar}}$.<br>
+          • <strong>Bagian Ruang (PSBW):</strong> $-\\frac{\\hbar^2}{2m}\\frac{1}{\\psi}\\frac{d^2\\psi}{dx^2} + V(x) = E \\implies \\mathbf{-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi(x)}{dx^2} + V(x)\\psi(x) = E\\psi(x)}$.</p>
+          <p><strong>b. Pembuktian Nilai Eigen Momentum &amp; Energi:</strong><br>
+          1) Operasikan operator momentum $\\hat{p}_x = -i\\hbar\\frac{d}{dx}$ pada $\\varphi(x) = A e^{ikx}$:
+          $$\\hat{p}_x \\varphi(x) = -i\\hbar\\frac{d}{dx}\\left(A e^{ikx}\\right) = -i\\hbar (ik) A e^{ikx} = (\\hbar k)\\,\\varphi(x)$$
+          Karena menghasilkan kembali $\\varphi(x)$ dikali konstanta, $\\varphi(x)$ adalah fungsi eigen dengan nilai eigen momentum $\\mathbf{p_x = \\hbar k}$.<br>
+          2) Substitusi ke PSBW 1D dengan $V(x) = 0$:
+          $$-\\frac{\\hbar^2}{2m}\\frac{d^2\\varphi}{dx^2} = E\\varphi(x)$$
+          Karena $\\frac{d^2\\varphi}{dx^2} = (ik)^2 A e^{ikx} = -k^2\\varphi(x)$, maka:
+          $$-\\frac{\\hbar^2}{2m}(-k^2\\varphi(x)) = E\\varphi(x) \\implies \\mathbf{E = \\frac{\\hbar^2 k^2}{2m}}$$</p>
+        `,
+        rubric: [
+          "Mensubstitusikan $\\Psi(x,t) = \\psi(x)T(t)$ dan membagi kedua ruas dengan $\\psi(x)T(t)$",
+          "Menyamakan kedua ruas dengan konstanta separasi $E$ dan menurunkan $T(t) = e^{-iEt/\\hbar}$ serta PSBW",
+          "Menurunkan $\\hat{p}_x \\varphi(x) = \\hbar k \\varphi(x)$ dengan langkah diferensiasi yang tepat",
+          "Menurunkan nilai eigen energi $E = \\frac{\\hbar^2 k^2}{2m}$ dari PSBW"
+        ]
+      },
+      {
+        id: "es_7",
+        shortLabel: "Esai 7: Case 3 (Turunan Boas & Hermite)",
+        tag: "CASE 3 • OSILATOR HARMONIK (MARY L. BOAS)",
+        title: "Penurunan Kuantisasi Energi Osilator Harmonik Kuantum via Metode Deret Pangkat Mary L. Boas",
+        prompt: "Sebuah partikel bermassa $m$ bergerak dalam potensial osilator harmonik satu dimensi $V(x) = \\frac{1}{2}m\\omega^2 x^2$ (<strong>Case 3</strong>). Mengikuti metode buku <strong>Mary L. Boas</strong> (<em>Mathematical Methods in the Physical Sciences</em>, Bab 12 &amp; 13):<br><br><strong>a.</strong> Lakukan transformasi variabel tak berdimensi $y = \\alpha x$ dengan $\\alpha = \\sqrt{\\frac{m\\omega}{\\hbar}}$ dan parameter energi $\\epsilon = \\frac{2E}{\\hbar\\omega}$ untuk mengubah PSBW menjadi $\\frac{d^2\\psi}{dy^2} + (\\epsilon - y^2)\\psi = 0$.<br><strong>b.</strong> Dengan memisalkan $\\psi(y) = H(y)e^{-y^2/2}$, turunkan Persamaan Diferensial Hermite $H''(y) - 2yH'(y) + (\\epsilon - 1)H(y) = 0$, lalu gunakan deret pangkat $H(y) = \\sum_{k=0}^{\\infty} a_k y^k$ untuk mendapatkan relasi rekursi koefisien serta syarat kuantisasi energi $E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega$!",
+        numChecks: [],
+        solutionHtml: `
+          <p><strong>Penyelesaian Lengkap (Metode Mary L. Boas):</strong></p>
+          <p><strong>a. Transformasi Variabel Tak Berdimensi:</strong><br>
+          PSBW osilator harmonik adalah:
+          $$-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + \\frac{1}{2}m\\omega^2 x^2 \\psi = E\\psi \\implies \\frac{d^2\\psi}{dx^2} + \\left(\\frac{2mE}{\\hbar^2} - \\frac{m^2\\omega^2}{\\hbar^2}x^2\\right)\\psi = 0$$
+          Definisikan $\\alpha = \\sqrt{\\frac{m\\omega}{\\hbar}}$ sehingga $\\alpha^4 = \\frac{m^2\\omega^2}{\\hbar^2}$ dan $y = \\alpha x \\implies \\frac{d^2\\psi}{dx^2} = \\alpha^2\\frac{d^2\\psi}{dy^2}$. Bagi seluruh persamaan dengan $\\alpha^2 = \\frac{m\\omega}{\\hbar}$ dan substitusi $\\epsilon = \\frac{2E}{\\hbar\\omega}$:
+          $$\\frac{d^2\\psi}{dy^2} + \\left(\\frac{2E}{\\hbar\\omega} - y^2\\right)\\psi = 0 \\implies \\mathbf{\\frac{d^2\\psi}{dy^2} + (\\epsilon - y^2)\\psi = 0}$$</p>
+          <p><strong>b. Substitusi Asimtotik, Persamaan Hermite, &amp; Metode Deret Pangkat:</strong><br>
+          1) Misalkan $\\psi(y) = H(y)e^{-y^2/2}$. Hitung turunan pertama dan kedua:
+          $$\\psi'(y) = \\left(H' - yH\\right)e^{-y^2/2}$$
+          $$\\psi''(y) = \\left(H'' - 2yH' + (y^2 - 1)H\\right)e^{-y^2/2}$$
+          Substitusikan ke $\\psi'' + (\\epsilon - y^2)\\psi = 0$ dan bagi dengan $e^{-y^2/2} \\ne 0$:
+          $$\\left[H'' - 2yH' + (y^2 - 1)H + (\\epsilon - y^2)H\\right] = 0 \\implies \\mathbf{H''(y) - 2yH'(y) + (\\epsilon - 1)H(y) = 0}$$
+          2) Substitusi deret pangkat $H(y) = \\sum_{k=0}^\\infty a_k y^k$, $H'(y) = \\sum_{k=1}^\\infty k a_k y^{k-1}$, dan $H''(y) = \\sum_{k=2}^\\infty k(k-1)a_k y^{k-2} = \\sum_{k=0}^\\infty (k+1)(k+2)a_{k+2}y^k$:
+          $$\\sum_{k=0}^\\infty \\left[(k+1)(k+2)a_{k+2} - 2k a_k + (\\epsilon - 1)a_k\\right]y^k = 0$$
+          3) Samakan koefisien $y^k$ dengan nol untuk memperoleh <strong>relasi rekursi Boas</strong>:
+          $$\\mathbf{a_{k+2} = \\frac{2k + 1 - \\epsilon}{(k+1)(k+2)}a_k}$$
+          4) <strong>Syarat Pemotongan Deret:</strong> Jika deret tidak berhenti, rasio $a_{k+2}/a_k \\sim 2/k$ berperilaku seperti $e^{+y^2}$ sehingga $\\psi(y) = H(y)e^{-y^2/2} \\sim e^{+y^2/2} \\to \\infty$ saat $|y| \\to \\infty$ (tidak normalizable). Agar deret berhenti pada suku berderajat $k = n$ (menjadi <strong>polinomial Hermite $H_n(y)$</strong>), pembilang harus nol saat $k = n$:
+          $$2n + 1 - \\epsilon = 0 \\implies \\epsilon = 2n + 1 \\implies \\frac{2E_n}{\\hbar\\omega} = 2n + 1 \\implies \\mathbf{E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega} \\quad (n = 0, 1, 2, \\dots)$$</p>
+        `,
+        rubric: [
+          "Melakukan substitusi $y = \\alpha x$ dengan $\\alpha = \\sqrt{m\\omega/\\hbar}$ dan $\\epsilon = 2E/(\\hbar\\omega)$ hingga mendapat $\\psi'' + (\\epsilon - y^2)\\psi = 0$",
+          "Menurunkan persamaan diferensial Hermite $H'' - 2yH' + (\\epsilon - 1)H = 0$ dari $\\psi(y) = H(y)e^{-y^2/2}$",
+          "Menurunkan relasi rekursi deret pangkat $a_{k+2} = \\frac{2k + 1 - \\epsilon}{(k+1)(k+2)}a_k$",
+          "Menjelaskan pemotongan deret $\\epsilon = 2n + 1$ agar fungsi gelombang normalizable hingga memperoleh $E_n = (n + 1/2)\\hbar\\omega$"
+        ]
+      },
+      {
+        id: "es_8",
+        shortLabel: "Esai 8: Case 3 (Zero-Point & Hermite)",
+        tag: "CASE 3 • APLIKASI OSILATOR HARMONIK",
+        title: "Energi Titik Nol (Zero-Point Energy), Fungsi Gelombang $n=1$, & Transisi Osilator Harmonik",
+        prompt: "Sebuah elektron berosilasi dalam potensial harmonik kuantum satu dimensi $V(x) = \\frac{1}{2}m_e\\omega^2 x^2$ dengan frekuensi sudut $\\omega$ sedemikian rupa sehingga kuanta energi osilatornya adalah $\\hbar\\omega = 0{,}40\\text{ eV}$.<br><br><strong>a.</strong> Hitung energi titik nol (<em>zero-point energy</em>) $E_0$ (dalam $\\text{eV}$) dan energi keadaan eksitasi kedua $E_2$ (dalam $\\text{eV}$), serta tentukan panjang gelombang foton $\\lambda$ (dalam $\\text{nm}$) yang dipancarkan saat transisi $n = 2 \\to n = 1$ ($hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$).<br><strong>b.</strong> Menggunakan polinomial Hermite pertama $H_1(y) = 2y$ (dari buku Mary L. Boas), tuliskan fungsi gelombang ternormalisasi $\\psi_1(x)$ dan tentukan posisi $x$ (dalam suku $\\alpha$) di mana peluang menemukan elektron bernilai nol serta bernilai maksimum!",
+        numChecks: [
+          { id: "c_ho_e0", label: "Energi Titik Nol $E_0$ (eV)", expected: 0.20, unit: "eV" },
+          { id: "c_ho_e2", label: "Energi Tingkat $E_2$ (eV)", expected: 1.00, unit: "eV" },
+          { id: "c_ho_lam", label: "Panjang Gelombang Emisi $2\\to 1$ (nm)", expected: 3100, unit: "nm" }
+        ],
+        solutionHtml: `
+          <p><strong>Diketahui:</strong><br>
+          • Kuanta energi osilator: $\\hbar\\omega = 0{,}40\\text{ eV}$, $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$<br>
+          • Polinomial Hermite $H_1(y) = 2y$, dengan $y = \\alpha x$ dan $\\alpha = \\sqrt{\\frac{m_e\\omega}{\\hbar}}$</p>
+          <p><strong>Ditanya:</strong><br>
+          a. $E_0$, $E_2$, dan $\\lambda_{2\\to 1}$<br>
+          b. Fungsi gelombang ternormalisasi $\\psi_1(x)$, titik simpul ($|\\psi_1|^2 = 0$), dan titik puncak peluang</p>
+          <p><strong>Penyelesaian:</strong><br>
+          <strong>a. Tingkat Energi &amp; Transisi Foton:</strong><br>
+          Dengan rumus energi eigen osilator harmonik $E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega$:<br>
+          • Untuk keadaan dasar ($n = 0$, <em>zero-point energy</em>):
+          $$E_0 = \\left(0 + \\frac{1}{2}\\right)(0{,}40\\text{ eV}) = \\mathbf{0{,}20\\text{ eV}}$$
+          • Untuk keadaan eksitasi kedua ($n = 2$):
+          $$E_2 = \\left(2 + \\frac{1}{2}\\right)(0{,}40\\text{ eV}) = 2{,}5 \\times 0{,}40\\text{ eV} = \\mathbf{1{,}00\\text{ eV}}$$
+          • Transisi $n = 2 \\to n = 1$ melepaskan energi $\\Delta E = E_2 - E_1 = \\hbar\\omega = 0{,}40\\text{ eV}$:
+          $$\\lambda = \\frac{hc}{\\Delta E} = \\frac{1240\\text{ eV}\\cdot\\text{nm}}{0{,}40\\text{ eV}} = \\mathbf{3100\\text{ nm}}\\quad (3{,}10\\,\\mu\\text{m, inframerah})$$</p>
+          <p><strong>b. Fungsi Gelombang $\\psi_1(x)$ &amp; Ekstremum Rapat Peluang:</strong><br>
+          Dari rumus normalisasi Mary L. Boas $\\psi_n(x) = \\left(\\frac{\\alpha}{\\sqrt{\\pi}\\,2^n n!}\\right)^{1/2} H_n(\\alpha x) e^{-\\alpha^2 x^2 / 2}$ untuk $n = 1$ ($H_1(y) = 2y$):
+          $$\\psi_1(x) = \\left(\\frac{\\alpha}{2\\sqrt{\\pi}}\\right)^{1/2} (2\\alpha x) e^{-\\alpha^2 x^2 / 2} = \\mathbf{\\left(\\frac{2\\alpha^3}{\\sqrt{\\pi}}\\right)^{1/2} x\\, e^{-\\alpha^2 x^2 / 2}}$$
+          Rapat peluang $P_1(x) = |\\psi_1(x)|^2 = \\frac{2\\alpha^3}{\\sqrt{\\pi}} x^2 e^{-\\alpha^2 x^2}$:<br>
+          • <strong>Titik simpul (peluang nol):</strong> $x^2 = 0 \\implies \\mathbf{x = 0}$ (dan saat $x \\to \\pm\\infty$).<br>
+          • <strong>Titik maksimum peluang:</strong> Turunkan $P_1(x)$ terhadap $x$ dan samakan dengan nol:
+          $$\\frac{dP_1}{dx} = \\frac{2\\alpha^3}{\\sqrt{\\pi}} e^{-\\alpha^2 x^2} \\left(2x - 2\\alpha^2 x^3\\right) = 0 \\implies 2x(1 - \\alpha^2 x^2) = 0 \\implies \\mathbf{x = \\pm\\frac{1}{\\alpha} = \\pm\\sqrt{\\frac{\\hbar}{m_e\\omega}}}$$</p>
+        `,
+        rubric: [
+          "Menghitung zero-point energy $E_0 = \\frac{1}{2}\\hbar\\omega = 0{,}20\\text{ eV}$ dan $E_2 = \\frac{5}{2}\\hbar\\omega = 1{,}00\\text{ eV}$",
+          "Menghitung panjang gelombang transisi $\\lambda_{2\\to 1} = 3100\\text{ nm}$",
+          "Menuliskan fungsi gelombang ternormalisasi $\\psi_1(x) = \\left(\\frac{2\\alpha^3}{\\sqrt{\\pi}}\\right)^{1/2} x e^{-\\alpha^2 x^2/2}$",
+          "Menemukan titik simpul di $x = 0$ dan titik maksimum peluang melalui turunan $dP_1/dx = 0$ di $x = \\pm 1/\\alpha$"
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 4. CODEX FORMULAS (CLEARLY LABELED [PILGAN] VS [ESAI SCHRÖDINGER])
+    // -------------------------------------------------------------------------
+    const CODEX_DATA = [
+      {
+        title: "01. Radiasi Benda Hitam",
+        tag: "PILGAN",
+        tagStyle: "bg-iceBlue text-comicBlack",
+        formulas: [
+          { name: "Hukum Stefan-Boltzmann", eq: "$$R = \\sigma T^4 \\qquad \\left(\\sigma = 5{,}67 \\times 10^{-8}\\text{ W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-4}\\right)$$" },
+          { name: "Hukum Pergeseran Wien", eq: "$$\\lambda_{\\text{maks}} \\cdot T = b \\qquad \\left(b = 2{,}898 \\times 10^{-3}\\text{ m}\\cdot\\text{K}\\right)$$" },
+          { name: "Kuantisasi Energi Planck", eq: "$$E = n h f = \\frac{n h c}{\\lambda} \\qquad (n = 1, 2, 3, \\dots)$$" }
+        ]
+      },
+      {
+        title: "02. Efek Fotolistrik",
+        tag: "PILGAN",
+        tagStyle: "bg-iceBlue text-comicBlack",
+        formulas: [
+          { name: "Persamaan Fotolistrik Einstein", eq: "$$K_{\\text{maks}} = h f - \\Phi = h f - h f_0 = e V_0$$" },
+          { name: "Gradien Grafik $V_0$ vs $f$", eq: "$$V_0 = \\left(\\frac{h}{e}\\right)f - \\frac{\\Phi}{e} \\implies \\text{gradien} = \\frac{h}{e}$$" },
+          { name: "Konversi Cepat Energi Foton", eq: "$$E\\text{ (eV)} \\approx \\frac{1240}{\\lambda\\text{ (nm)}}$$" }
+        ]
+      },
+      {
+        title: "03. Compton & Dualisme Gelombang",
+        tag: "PILGAN",
+        tagStyle: "bg-iceBlue text-comicBlack",
+        formulas: [
+          { name: "Pergeseran Panjang Gelombang Compton", eq: "$$\\Delta\\lambda = \\lambda' - \\lambda = \\frac{h}{m_e c}(1 - \\cos\\theta), \\qquad \\lambda_C \\approx 0{,}00243\\text{ nm}$$" },
+          { name: "Panjang Gelombang de Broglie", eq: "$$\\lambda = \\frac{h}{p} = \\frac{h}{mv} \\approx \\frac{1{,}226}{\\sqrt{V}}\\text{ nm (elektron)}$$" },
+          { name: "Ketidakpastian Heisenberg", eq: "$$\\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}, \\qquad \\Delta E \\cdot \\Delta t \\ge \\frac{\\hbar}{2}$$" }
+        ]
+      },
+      {
+        title: "04. Model Atom Bohr & Spektrum",
+        tag: "PILGAN",
+        tagStyle: "bg-iceBlue text-comicBlack",
+        formulas: [
+          { name: "Jari-jari & Energi Orbit Bohr", eq: "$$r_n = \\frac{n^2 a_0}{Z}\\; (a_0 = 0{,}529\\text{ \\AA}), \\qquad E_n = -\\frac{13{,}6 Z^2}{n^2}\\text{ eV}$$" },
+          { name: "Transisi Spektrum Hidrogen", eq: "$$\\frac{1}{\\lambda} = R_\\infty \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right), \\qquad R_\\infty = 1{,}097 \\times 10^7\\text{ m}^{-1}$$" },
+          { name: "Frekuensi & Jumlah Putaran", eq: "$$v_n = \\frac{\\hbar}{m_e n a_0}, \\qquad f_n = \\frac{v_n}{2\\pi r_n}, \\qquad N = f_n \\cdot \\tau$$" }
+        ]
+      },
+      {
+        title: "05. Atom Hidrogen Kuantum & Zeeman",
+        tag: "PILGAN",
+        tagStyle: "bg-iceBlue text-comicBlack",
+        formulas: [
+          { name: "Momentum Sudut Orbital", eq: "$$|\\vec{L}| = \\sqrt{l(l+1)}\\,\\hbar, \\qquad L_z = m_l\\hbar \\quad (m_l = -l, \\dots, +l)$$" },
+          { name: "Aturan Seleksi & Peluang Radial", eq: "$$\\Delta l = \\pm 1,\\; \\Delta m_l = 0, \\pm 1; \\qquad P(r) = r^2 |R_{nl}(r)|^2$$" },
+          { name: "Pembelahan Energi Zeeman", eq: "$$\\Delta E = \\mu_B m_l B_0 \\qquad \\left(\\mu_B = 5{,}788 \\times 10^{-5}\\text{ eV/T}\\right)$$" }
+        ]
+      },
+      {
+        title: "06. Light, Laser & Fotonik (PCF)",
+        tag: "PILGAN",
+        tagStyle: "bg-iceBlue text-comicBlack",
+        formulas: [
+          { name: "Energi & Momentum Foton", eq: "$$E = hf = \\frac{hc}{\\lambda}, \\qquad p = \\frac{h}{\\lambda}$$" },
+          { name: "Syarat Osilasi Laser", eq: "$$\\text{Population Inversion (pumping)} + \\text{Stimulated Emission}$$" },
+          { name: "PCF & Supercontinuum", eq: "$$\\text{Air-core Photonic Bandgap}; \\quad \\text{Raman} + \\text{FWM} + \\text{SPM}$$" }
+        ]
+      },
+      {
+        title: "07A. Persamaan Schrödinger — CASE 1",
+        tag: "ESAI SCHRÖDINGER",
+        tagStyle: "bg-[#e63b2e] text-white",
+        formulas: [
+          { name: "PSBW 1D ($V = 0$ di $0 < x < L$)", eq: "$$-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi(x)$$" },
+          { name: "Fungsi Gelombang Ternormalisasi", eq: "$$\\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right), \\qquad n = 1, 2, 3, \\dots$$" },
+          { name: "Tingkat Energi Terkuantisasi", eq: "$$E_n = \\frac{n^2 h^2}{8 m L^2} = n^2 E_1 \\qquad (\\text{simpul interior} = n - 1)$$" }
+        ]
+      },
+      {
+        title: "07B. Persamaan Schrödinger — CASE 2",
+        tag: "ESAI SCHRÖDINGER",
+        tagStyle: "bg-[#e63b2e] text-white",
+        formulas: [
+          { name: "Case 2a ($E > V_0$): Bilangan Gelombang", eq: "$$k_1 = \\frac{\\sqrt{2mE}}{\\hbar}, \\qquad k_2 = \\frac{\\sqrt{2m(E - V_0)}}{\\hbar}$$" },
+          { name: "Case 2a ($E > V_0$): Refleksi & Transmisi", eq: "$$R = \\left(\\frac{k_1 - k_2}{k_1 + k_2}\\right)^2, \\qquad T = \\frac{4k_1k_2}{(k_1 + k_2)^2}, \\qquad R + T = 1$$" },
+          { name: "Case 2b ($E < V_0$): Peluruhan & Penetrasi", eq: "$$\\psi_{II}(x) = C e^{-\\kappa x}, \\qquad \\kappa = \\frac{\\sqrt{2m(V_0 - E)}}{\\hbar}, \\qquad \\delta = \\frac{1}{\\kappa}$$" }
+        ]
+      },
+      {
+        title: "07C. Persamaan Schrödinger — CASE 3 (Boas)",
+        tag: "ESAI SCHRÖDINGER",
+        tagStyle: "bg-islandGreen text-comicBlack",
+        formulas: [
+          { name: "Transformasi Variabel Boas ($V = \\frac{1}{2}m\\omega^2 x^2$)", eq: "$$y = \\alpha x\\;\\left(\\alpha = \\sqrt{\\frac{m\\omega}{\\hbar}}\\right), \\quad \\epsilon = \\frac{2E}{\\hbar\\omega} \\implies \\frac{d^2\\psi}{dy^2} + (\\epsilon - y^2)\\psi = 0$$" },
+          { name: "Persamaan Hermite & Rekursi Deret", eq: "$$H'' - 2yH' + (\\epsilon - 1)H = 0, \\qquad a_{k+2} = \\frac{2k + 1 - \\epsilon}{(k+1)(k+2)}a_k$$" },
+          { name: "Energi Eigen & Polinomial Hermite", eq: "$$E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega; \\quad H_0=1,\\; H_1=2y,\\; H_2=4y^2-2$$" }
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 8. PART B: ESSAY WORKSPACE (SCHRÖDINGER CASE 1, 2 & 3)
+    // -------------------------------------------------------------------------
+    let currentEssayIdx = 0;
+
+    function toggleBoasGuide() {
+      playTone('click');
+      const drawer = document.getElementById('boas-guide-drawer');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !isHidden);
+      if (isHidden) {
+        typesetMath(drawer);
+      }
+    }
+
+    function renderEssayTabs() {
+      const container = document.getElementById('essay-tabs');
+      container.innerHTML = ESSAY_PROBLEMS.map((es, idx) => {
+        const done = appState.completedEssays.includes(es.id);
+        const active = idx === currentEssayIdx;
+        return `
+          <button onclick="loadEssayProblem(${idx})"
+            class="comic-btn p-2.5 rounded-xl text-left transition flex flex-col justify-between ${active ? 'bg-goldStar text-comicBlack' : 'bg-[#222226] text-white'}">
+            <div class="flex items-center justify-between w-full text-[10px] font-mono font-bold">
+              <span>SOAL 0${idx + 1}</span>
+              <span>${done ? '✅' : '📝'}</span>
+            </div>
+            <div class="font-cartoon font-bold text-xs mt-1 leading-tight line-clamp-2">
+              ${es.shortLabel.replace(/^Esai \d+: /, '')}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadEssayProblem(idx) {
+      playTone('click');
+      currentEssayIdx = idx;
+      renderEssayTabs();
+
+      const es = ESSAY_PROBLEMS[idx];
+      const isDone = appState.completedEssays.includes(es.id);
+
+      document.getElementById('es-tag').textContent = es.tag;
+      document.getElementById('es-title').textContent = es.title;
+      document.getElementById('es-prompt').innerHTML = es.prompt;
+
+      const statusPill = document.getElementById('es-status-pill');
+      if (isDone) {
+        statusPill.className = "px-2.5 py-1 rounded-lg bg-islandGreen text-comicBlack font-cartoon font-bold text-xs";
+        statusPill.textContent = "✅ Sudah Tuntas";
+      } else {
+        statusPill.className = "px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 font-mono text-xs";
+        statusPill.textContent = "Belum Tuntas";
+      }
+
+      // Numerical check inputs
+      const numBox = document.getElementById('es-num-box');
+      const numInputs = document.getElementById('es-num-inputs');
+      document.getElementById('es-num-feedback').textContent = '';
+
+      if (es.numChecks && es.numChecks.length > 0) {
+        numBox.classList.remove('hidden');
+        numInputs.innerHTML = es.numChecks.map(nc => `
+          <div class="bg-comicBlack/80 p-2.5 rounded-xl border border-zinc-700">
+            <label class="text-[11px] font-mono text-zinc-300 block mb-1">${nc.label}</label>
+            <div class="flex items-center gap-1.5">
+              <input type="number" step="any" id="${nc.id}" placeholder="Masukkan angka..."
+                class="w-full bg-zinc-900 border border-zinc-600 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:border-iceBlue focus:outline-none">
+              <span class="text-xs font-mono text-goldStar shrink-0">${nc.unit}</span>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        numBox.classList.add('hidden');
+      }
+
+      // Restore draft
+      const pad = document.getElementById('es-scratchpad');
+      pad.value = appState.essayDrafts[es.id] || '';
+      pad.oninput = () => {
+        appState.essayDrafts[es.id] = pad.value;
+        persistState();
+      };
+
+      // Reset solution lock state
+      document.getElementById('es-sol-locked').classList.remove('hidden');
+      document.getElementById('es-sol-unlocked').classList.add('hidden');
+      document.getElementById('btn-toggle-es-sol').textContent = "🔑 BUKA KUNCI PEMBAHASAN DOSEN";
+
+      document.getElementById('es-sol-body').innerHTML = es.solutionHtml;
+      document.getElementById('es-rubric-list').innerHTML = es.rubric.map((r, i) => `
+        <label class="flex items-start gap-2 cursor-pointer">
+          <input type="checkbox" class="mt-0.5 accent-islandGreen rounded">
+          <span>${r}</span>
+        </label>
+      `).join('');
+      typesetMath(document.getElementById('view-esai'));
+    }
+
+    function verifyEssayNumbers() {
+      const es = ESSAY_PROBLEMS[currentEssayIdx];
+      if (!es.numChecks || es.numChecks.length === 0) return;
+
+      let allValid = true;
+      let anyEmpty = false;
+
+      es.numChecks.forEach(nc => {
+        const inp = document.getElementById(nc.id);
+        const val = parseFloat(inp.value);
+        if (isNaN(val)) {
+          anyEmpty = true;
+          allValid = false;
+          inp.classList.add('border-amber-400');
+          return;
+        }
+        const tol = Math.max(0.05, Math.abs(nc.expected) * 0.05);
+        if (Math.abs(val - nc.expected) <= tol) {
+          inp.classList.remove('border-[#e63b2e]', 'border-amber-400');
+          inp.classList.add('border-islandGreen');
+        } else {
+          allValid = false;
+          inp.classList.remove('border-islandGreen', 'border-amber-400');
+          inp.classList.add('border-[#e63b2e]');
+        }
+      });
+
+      const fb = document.getElementById('es-num-feedback');
+      if (anyEmpty) {
+        playTone('bad');
+        fb.className = "text-xs font-cartoon font-bold text-amber-300";
+        fb.textContent = "⚠️ Isi semua kolom angka terlebih dahulu!";
+      } else if (allValid) {
+        playTone('good');
+        fb.className = "text-xs font-cartoon font-bold text-islandGreen";
+        fb.textContent = "✅ Mantap! Semua hasil hitunganmu akurat!";
+      } else {
+        playTone('bad');
+        fb.className = "text-xs font-cartoon font-bold text-[#ff6b5e]";
+        fb.textContent = "❌ Ada angka yang masih meleset, cek satuan atau buka kunci pembahasan!";
+      }
+    }
+
+    function insertEssayTemplate() {
+      playTone('click');
+      const pad = document.getElementById('es-scratchpad');
+      const tpl = "Diketahui:\n• \n\nDitanya:\n• \n\nPenyelesaian:\n1) ";
+      pad.value = pad.value ? pad.value + "\n\n" + tpl : tpl;
+      appState.essayDrafts[ESSAY_PROBLEMS[currentEssayIdx].id] = pad.value;
+      persistState();
+    }
+
+    function toggleEssaySolution() {
+      playTone('click');
+      const locked = document.getElementById('es-sol-locked');
+      const unlocked = document.getElementById('es-sol-unlocked');
+      const btn = document.getElementById('btn-toggle-es-sol');
+
+      const willOpen = unlocked.classList.contains('hidden');
+      locked.classList.toggle('hidden', willOpen);
+      unlocked.classList.toggle('hidden', !willOpen);
+      btn.textContent = willOpen ? "🔒 SEMBUNYIKAN KUNCI PEMBAHASAN" : "🔑 BUKA KUNCI PEMBAHASAN DOSEN";
+      if (willOpen) typesetMath(unlocked);
+    }
+
+    function markEssayComplete() {
+      const es = ESSAY_PROBLEMS[currentEssayIdx];
+      if (!appState.completedEssays.includes(es.id)) {
+        appState.completedEssays.push(es.id);
+        appState.xp += 120;
+        playTone('win');
+      } else {
+        playTone('click');
+      }
+      persistState();
+      loadEssayProblem(currentEssayIdx);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. INTERACTIVE LAB CANVAS (SCHRÖDINGER CASE 1, 2 & 3)
+    // -------------------------------------------------------------------------
+    let labCase = 1;
+
+    function setLabCase(c) {
+      playTone('click');
+      labCase = c;
+      document.getElementById('lab-ctrl-1').classList.toggle('hidden', c !== 1);
+      document.getElementById('lab-ctrl-2').classList.toggle('hidden', c !== 2);
+      document.getElementById('lab-ctrl-3').classList.toggle('hidden', c !== 3);
+
+      document.getElementById('lab-btn-c1').className = c === 1
+        ? "comic-btn px-3.5 py-2 rounded-xl bg-iceBlue text-comicBlack font-display text-xs sm:text-sm"
+        : "comic-btn px-3.5 py-2 rounded-xl bg-zinc-800 text-white font-display text-xs sm:text-sm";
+      document.getElementById('lab-btn-c2').className = c === 2
+        ? "comic-btn px-3.5 py-2 rounded-xl bg-[#e63b2e] text-white font-display text-xs sm:text-sm"
+        : "comic-btn px-3.5 py-2 rounded-xl bg-zinc-800 text-white font-display text-xs sm:text-sm";
+      document.getElementById('lab-btn-c3').className = c === 3
+        ? "comic-btn px-3.5 py-2 rounded-xl bg-islandGreen text-comicBlack font-display text-xs sm:text-sm"
+        : "comic-btn px-3.5 py-2 rounded-xl bg-zinc-800 text-white font-display text-xs sm:text-sm";
+
+      renderLabCanvas();
+    }
+
+    function evalHermite(n, y) {
+      if (n === 0) return 1;
+      if (n === 1) return 2 * y;
+      if (n === 2) return 4 * y * y - 2;
+      if (n === 3) return 8 * y * y * y - 12 * y;
+      return 16 * Math.pow(y, 4) - 48 * y * y + 12;
+    }
+
+    function factorial(n) {
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    }
+
+    function renderLabCanvas() {
+      const canvas = document.getElementById('labCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 620;
+      canvas.height = rect.height || 310;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (labCase === 1) {
+        const n = parseInt(document.getElementById('lab-s-n').value);
+        const L = parseFloat(document.getElementById('lab-s-L').value);
+
+        document.getElementById('lab-v-n').textContent = `n = ${n}`;
+        document.getElementById('lab-v-L').textContent = `${L.toFixed(2)} nm`;
+
+        const E1 = 0.3760 / (L * L);
+        const En = n * n * E1;
+        const lam = (2 * L) / n;
+
+        document.getElementById('lab-o-E').textContent = `${En.toFixed(2)} eV`;
+        document.getElementById('lab-o-nodes').textContent = `${n - 1} simpul`;
+        document.getElementById('lab-o-lam').textContent = `${lam.toFixed(3)} nm`;
+
+        document.getElementById('lab-canvas-title').textContent = `Case 1: Sumur Tak Hingga (n = ${n}, L = ${L.toFixed(2)} nm)`;
+        document.getElementById('lab-canvas-sub').innerHTML = `$\\psi_${n}(x) = \\sqrt{\\frac{2}{L}} \\sin\\left(\\frac{${n}\\pi x}{L}\\right)$ | Dinding tak hingga di $x = 0$ dan $x = L$`;
+        document.getElementById('lab-note').innerHTML =
+          `Pada <strong>Case 1</strong>, energi ke-${n} adalah <strong>${En.toFixed(2)} eV</strong> ($${n*n}\\times$ energi dasar $E_1 = ${E1.toFixed(2)}\\text{ eV}$) dengan <strong>${n - 1} simpul interior</strong>.`;
+        typesetMath(document.getElementById('view-lab'));
+
+        const padX = 64;
+        const wellW = W - 2 * padX;
+        const midY = H * 0.53;
+        const amp = H * 0.31;
+
+        // Forbidden walls
+        ctx.fillStyle = 'rgba(230, 59, 46, 0.18)';
+        ctx.fillRect(0, 0, padX, H);
+        ctx.fillRect(W - padX, 0, padX, H);
+
+        ctx.strokeStyle = '#e63b2e';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(padX, 18);
+        ctx.lineTo(padX, H - 24);
+        ctx.lineTo(W - padX, H - 24);
+        ctx.lineTo(W - padX, 18);
+        ctx.stroke();
+
+        // Zero axis
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, midY);
+        ctx.lineTo(W - padX, midY);
+        ctx.stroke();
+
+        // Probability density |psi|^2
+        ctx.fillStyle = 'rgba(122, 201, 67, 0.30)';
+        ctx.beginPath();
+        ctx.moveTo(padX, midY);
+        for (let px = 0; px <= wellW; px++) {
+          const u = px / wellW;
+          const s = Math.sin(n * Math.PI * u);
+          ctx.lineTo(padX + px, midY - s * s * amp);
+        }
+        ctx.lineTo(W - padX, midY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Wavefunction psi(x)
+        ctx.strokeStyle = '#48b8f0';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let px = 0; px <= wellW; px++) {
+          const u = px / wellW;
+          const s = Math.sin(n * Math.PI * u);
+          const y = midY - s * amp;
+          if (px === 0) ctx.moveTo(padX + px, y);
+          else ctx.lineTo(padX + px, y);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#e4e4e7';
+        ctx.font = 'bold 11px JetBrains Mono';
+        ctx.fillText('V = ∞', 14, 36);
+        ctx.fillText('V = ∞', W - padX + 12, 36);
+        ctx.fillText('x = 0', padX - 14, H - 8);
+        ctx.fillText(`x = ${L.toFixed(2)} nm`, W - padX - 36, H - 8);
+
+      } else if (labCase === 2) {
+        const E = parseFloat(document.getElementById('lab-s-E').value);
+        const V0 = parseFloat(document.getElementById('lab-s-V0').value);
+
+        document.getElementById('lab-v-E').textContent = `${E.toFixed(1)} eV`;
+        document.getElementById('lab-v-V0').textContent = `${V0.toFixed(1)} eV`;
+
+        const stepX = W * 0.48;
+        const midY = H * 0.55;
+        const amp = H * 0.25;
+        const floorY = H - 24;
+        const stepH = Math.min(H * 0.72, (V0 / 20) * (H * 0.65));
+
+        // Step block
+        ctx.fillStyle = 'rgba(230, 59, 46, 0.16)';
+        ctx.fillRect(stepX, floorY - stepH, W - stepX, stepH);
+
+        ctx.strokeStyle = '#ffcc00';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(14, floorY);
+        ctx.lineTo(stepX, floorY);
+        ctx.lineTo(stepX, floorY - stepH);
+        ctx.lineTo(W - 14, floorY - stepH);
+        ctx.stroke();
+
+        // Axis
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(14, midY);
+        ctx.lineTo(W - 14, midY);
+        ctx.stroke();
+
+        const k1 = Math.sqrt(E) * 0.045;
+
+        if (E > V0) {
+          const k2 = Math.sqrt(E - V0) * 0.045;
+          const R = Math.pow((k1 - k2) / (k1 + k2), 2);
+          const T = 1 - R;
+          const lamRatio = Math.sqrt(E / (E - V0));
+
+          document.getElementById('lab-o-reg').textContent = "Case 2a: E > V₀";
+          document.getElementById('lab-o-R').textContent = `${(R * 100).toFixed(1)}%`;
+          document.getElementById('lab-o-T').textContent = `${(T * 100).toFixed(1)}%`;
+          document.getElementById('lab-o-extra-lbl').textContent = "Rasio λ₂ / λ₁:";
+          document.getElementById('lab-o-extra-val').textContent = `${lamRatio.toFixed(2)}×`;
+
+          document.getElementById('lab-canvas-title').textContent = `Case 2a: Potensial Tangga dengan E (${E} eV) > V₀ (${V0} eV)`;
+          document.getElementById('lab-canvas-sub').innerHTML = `Gelombang diteruskan ke $x \\ge 0$ dengan $\\lambda_2$ lebih panjang, pantulan parsial $R = ${(R*100).toFixed(1)}\\%$`;
+          document.getElementById('lab-note').innerHTML =
+            `Pada <strong>Case 2a ($E > V_0$)</strong>, partikel melambat di atas tangga ($k_2 < k_1$) sehingga panjang gelombang membesar <strong>${lamRatio.toFixed(2)}×</strong> dan terjadi pantulan kuantum <strong>$R = ${(R*100).toFixed(1)}\\%$</strong>.`;
+          typesetMath(document.getElementById('view-lab'));
+
+          const rAmp = Math.sqrt(R);
+          ctx.strokeStyle = '#48b8f0';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let x = 14; x <= stepX; x++) {
+            const dx = x - stepX;
+            const yVal = Math.cos(k1 * dx) + rAmp * Math.cos(-k1 * dx);
+            const y = midY - (yVal / (1 + rAmp)) * amp;
+            if (x === 14) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          const tAmp = (2 * k1) / (k1 + k2);
+          for (let x = stepX; x <= W - 14; x++) {
+            const dx = x - stepX;
+            const yVal = (tAmp / (1 + rAmp)) * Math.cos(k2 * dx);
+            ctx.lineTo(x, midY - yVal * amp);
+          }
+          ctx.stroke();
+        } else {
+          const diff = Math.max(0.1, V0 - E);
+          const kappa_nm = 5.123 * Math.sqrt(diff);
+          const delta_nm = 1 / kappa_nm;
+          const decayPx = Math.sqrt(diff) * 0.032;
+
+          document.getElementById('lab-o-reg').textContent = "Case 2b: E ≤ V₀";
+          document.getElementById('lab-o-R').textContent = "100.0%";
+          document.getElementById('lab-o-T').textContent = "0.0%";
+          document.getElementById('lab-o-extra-lbl').textContent = "Penetrasi (δ = 1/κ):";
+          document.getElementById('lab-o-extra-val').textContent = `${delta_nm.toFixed(3)} nm`;
+
+          document.getElementById('lab-canvas-title').textContent = `Case 2b: Potensial Tangga dengan E (${E} eV) ≤ V₀ (${V0} eV)`;
+          document.getElementById('lab-canvas-sub').innerHTML = `Pantulan total ($R = 1$) di $x < 0$, namun muncul ekor peluruhan eksponensial $C e^{-\\kappa x}$ di $x \\ge 0$`;
+          document.getElementById('lab-note').innerHTML =
+            `Pada <strong>Case 2b ($E \\le V_0$)</strong>, fungsi gelombang tetap menembus secara eksponensial ke daerah terlarang klasik dengan jarak penetrasi <strong>$\\delta = ${delta_nm.toFixed(3)}\\text{ nm}$</strong>.`;
+          typesetMath(document.getElementById('view-lab'));
+
+          ctx.fillStyle = 'rgba(255, 204, 0, 0.25)';
+          ctx.beginPath();
+          ctx.moveTo(stepX, midY);
+          for (let x = stepX; x <= W - 14; x++) {
+            const dx = x - stepX;
+            ctx.lineTo(x, midY - Math.exp(-2 * decayPx * dx) * amp * 0.85);
+          }
+          ctx.lineTo(W - 14, midY);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#48b8f0';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          const phase = Math.atan2(decayPx, k1);
+          for (let x = 14; x <= stepX; x++) {
+            const dx = x - stepX;
+            const y = midY - Math.cos(k1 * dx + phase) * amp;
+            if (x === 14) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          const c0 = Math.cos(phase);
+          for (let x = stepX; x <= W - 14; x++) {
+            const dx = x - stepX;
+            ctx.lineTo(x, midY - c0 * Math.exp(-decayPx * dx) * amp);
+          }
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#e4e4e7';
+        ctx.font = 'bold 11px JetBrains Mono';
+        ctx.fillText('Daerah I (V = 0)', 22, 26);
+        ctx.fillText(`Daerah II (V₀ = ${V0.toFixed(1)} eV)`, stepX + 12, 26);
+        ctx.fillText('x = 0', stepX - 15, H - 8);
+
+      } else {
+        // CASE 3: QUANTUM HARMONIC OSCILLATOR (MARY L. BOAS)
+        const n = parseInt(document.getElementById('lab-s-ho-n').value);
+        const hw = parseFloat(document.getElementById('lab-s-hw').value);
+
+        document.getElementById('lab-v-ho-n').textContent = `n = ${n}`;
+        document.getElementById('lab-v-hw').textContent = `${hw.toFixed(2)} eV`;
+
+        const En = (n + 0.5) * hw;
+        const eps = 2 * n + 1;
+        const yTurn = Math.sqrt(eps);
+        const hermLabels = ["1", "2y", "4y² - 2", "8y³ - 12y", "16y⁴ - 48y² + 12"];
+
+        document.getElementById('lab-o-ho-E').textContent = `${En.toFixed(2)} eV`;
+        document.getElementById('lab-o-ho-eps').textContent = `ε = ${eps}`;
+        document.getElementById('lab-o-ho-herm').textContent = hermLabels[n];
+        document.getElementById('lab-o-ho-turn').textContent = `±${yTurn.toFixed(2)}`;
+
+        document.getElementById('lab-canvas-title').textContent = `Case 3: Osilator Harmonik Kuantum (n = ${n}, E_${n} = ${En.toFixed(2)} eV)`;
+        document.getElementById('lab-canvas-sub').innerHTML = `$\\psi_${n}(y) = c_${n} H_${n}(y) e^{-y^2/2}$ dengan $y = \\alpha x$ dan titik balik klasik $y = \\pm\\sqrt{${eps}}$`;
+        document.getElementById('lab-note').innerHTML =
+          `Pada <strong>Case 3</strong> (metode Mary L. Boas), energi dasar ($n=0$) tidak pernah nol melainkan <strong>$E_0 = \\frac{1}{2}\\hbar\\omega = ${(0.5*hw).toFixed(2)}\\text{ eV}$</strong>, dan fungsi gelombang menembus melewati titik balik klasik $y = \\pm${yTurn.toFixed(2)}$.`;
+        typesetMath(document.getElementById('view-lab'));
+
+        const cx = W * 0.5;
+        const baseY = H - 28;
+        const yMaxPlot = 4.2;
+        const scaleX = (W * 0.44) / yMaxPlot;
+        const EmaxPlot = 5.2; // in units of hw
+        const scaleY = (H - 56) / EmaxPlot;
+
+        // Draw Parabolic Potential V(y) = 1/2 * y^2 * hw
+        ctx.strokeStyle = '#ffcc00';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let px = 16; px <= W - 16; px++) {
+          const yVal = (px - cx) / scaleX;
+          const vUnits = 0.5 * yVal * yVal;
+          const py = baseY - vUnits * scaleY;
+          if (px === 16) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Draw faint energy ladder lines E_k = (k + 0.5) hw
+        for (let k = 0; k <= 4; k++) {
+          const levelY = baseY - (k + 0.5) * scaleY;
+          ctx.strokeStyle = k === n ? 'rgba(122, 201, 67, 0.7)' : 'rgba(255, 255, 255, 0.12)';
+          ctx.setLineDash(k === n ? [] : [4, 4]);
+          ctx.lineWidth = k === n ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(30, levelY);
+          ctx.lineTo(W - 30, levelY);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Classical turning points vertical markers
+        const turnLeftX = cx - yTurn * scaleX;
+        const turnRightX = cx + yTurn * scaleX;
+        const activeLevelY = baseY - (n + 0.5) * scaleY;
+
+        ctx.strokeStyle = 'rgba(255, 107, 94, 0.75)';
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(turnLeftX, activeLevelY);
+        ctx.lineTo(turnLeftX, baseY);
+        ctx.moveTo(turnRightX, activeLevelY);
+        ctx.lineTo(turnRightX, baseY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Compute normalized wavefunction psi_n(y)
+        const norm = 1 / Math.sqrt(Math.pow(2, n) * factorial(n) * Math.sqrt(Math.PI));
+        const waveAmp = scaleY * 0.78;
+
+        // Fill |psi_n(y)|^2
+        ctx.fillStyle = 'rgba(122, 201, 67, 0.28)';
+        ctx.beginPath();
+        ctx.moveTo(16, activeLevelY);
+        for (let px = 16; px <= W - 16; px++) {
+          const yVal = (px - cx) / scaleX;
+          const psi = norm * evalHermite(n, yVal) * Math.exp(-0.5 * yVal * yVal);
+          ctx.lineTo(px, activeLevelY - (psi * psi) * waveAmp * 1.35);
+        }
+        ctx.lineTo(W - 16, activeLevelY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Stroke psi_n(y)
+        ctx.strokeStyle = '#48b8f0';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let px = 16; px <= W - 16; px++) {
+          const yVal = (px - cx) / scaleX;
+          const psi = norm * evalHermite(n, yVal) * Math.exp(-0.5 * yVal * yVal);
+          const py = activeLevelY - psi * waveAmp;
+          if (px === 16) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Labels
+        ctx.fillStyle = '#e4e4e7';
+        ctx.font = 'bold 11px JetBrains Mono';
+        ctx.fillText('V(x) = ½mω²x²', 20, 24);
+        ctx.fillStyle = '#7ac943';
+        ctx.fillText(`E_${n} = ${(n + 0.5).toFixed(1)}ħω`, 20, activeLevelY - 6);
+        ctx.fillStyle = '#ff6b5e';
+        ctx.fillText(`-y_balik`, turnLeftX - 24, baseY + 14);
+        ctx.fillText(`+y_balik`, turnRightX - 24, baseY + 14);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. CODEX RENDERING
+    // -------------------------------------------------------------------------
+    function renderCodex() {
+      const grid = document.getElementById('codex-grid');
+      grid.innerHTML = CODEX_DATA.map(sec => `
+        <div class="bg-[#222226] comic-box rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-cartoon font-bold text-white text-base sm:text-lg">${sec.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full ${sec.tagStyle} font-display text-[11px] shrink-0">
+              ${sec.tag}
+            </span>
+          </div>
+          <div class="space-y-2">
+            ${sec.formulas.map(f => `
+              <div class="bg-comicBlack/85 p-3 rounded-xl border border-zinc-800">
+                <div class="text-xs text-zinc-300 font-semibold">${f.name}</div>
+                <div class="text-xs sm:text-sm text-goldStar mt-1 overflow-x-auto">${f.eq}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      typesetMath(grid);
+    }
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('view-lab').classList.contains('hidden')) {
+        renderLabCanvas();
+      }
+    });
+
+    window.onload = function () {
+      refreshHUD();
+      typesetMath(document.body);
+    };
+  </script>
+</body>
+</html>
